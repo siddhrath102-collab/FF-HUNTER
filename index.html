@@ -1634,101 +1634,210 @@ function renderAll() {
 
 renderAll();
 </script>
-  <!-- FF HUNTER - OWNER PANEL (HINGLISH) -->
-<div id="hunterOwnerBox" style="max-width:600px;margin:24px auto;padding:16px;border:1px solid #444;border-radius:10px;background:#141414;color:#fff;font-family:sans-serif;">
-  <h3 style="margin:0 0 10px;">Owner Controls (Guild Test)</h3>
-  <div id="ownerLockArea" style="display:flex;gap:8px;flex-wrap:wrap;">
-    <input id="ownerPinInput" type="password" placeholder="Owner PIN daalein" style="padding:8px 10px;border-radius:6px;border:1px solid #666;background:#222;color:#fff;flex:1;">
-    <button id="ownerUnlockBtn" type="button" style="padding:8px 14px;border:none;border-radius:6px;background:#e11d48;color:#fff;cursor:pointer;">Unlock</button>
-    <button id="ownerLockBtn" type="button" style="display:none;padding:8px 14px;border:none;border-radius:6px;background:#374151;color:#fff;cursor:pointer;">Lock</button>
+  <!-- FF HUNTER - FULL OWNER CONTROL PANEL (HINGLISH) -->
+<div id="hunterFullControlBox" style="max-width:650px;margin:24px auto;padding:16px;border:1px solid #444;border-radius:10px;background:#141414;color:#fff;font-family:sans-serif;">
+  <h3 style="margin:0 0 10px;">Full Owner Control Panel</h3>
+
+  <div id="fcLockArea" style="display:flex;gap:8px;flex-wrap:wrap;">
+    <input id="fcPassInput" type="password" autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Owner PIN / Password daalein" style="padding:8px 10px;border-radius:6px;border:1px solid #666;background:#222;color:#fff;flex:1;">
+    <button id="fcUnlockBtn" type="button" style="padding:8px 14px;border:none;border-radius:6px;background:#e11d48;color:#fff;cursor:pointer;">Unlock</button>
+    <button id="fcLockBtn" type="button" style="display:none;padding:8px 14px;border:none;border-radius:6px;background:#374151;color:#fff;cursor:pointer;">Lock</button>
   </div>
-  <div id="ownerGuildList" style="margin-top:14px;"></div>
+
+  <div id="fcStatusMsg" style="margin-top:10px;font-size:13px;color:#cbd5e1;"></div>
+
+  <div id="fcPanelBody" style="display:none;margin-top:14px;">
+    <!-- 1. Live Score / Text / Number Update -->
+    <div style="padding:12px;border:1px solid #333;border-radius:8px;background:#1c1c1c;margin-bottom:14px;">
+      <h4 style="margin:0 0 8px;">Live Score / Text / Number Update</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <input id="fcScoreInput" type="text" placeholder="Score / Status text (jaise: Hunter Bro Tru)" style="padding:8px 10px;border-radius:6px;border:1px solid #555;background:#111;color:#fff;">
+        <input id="fcNumberInput" type="text" placeholder="Number / Points / Value (optional)" style="padding:8px 10px;border-radius:6px;border:1px solid #555;background:#111;color:#fff;">
+        <button id="fcSaveUpdateBtn" type="button" style="padding:8px 14px;border:none;border-radius:6px;background:#16a34a;color:#fff;cursor:pointer;align-self:flex-start;">Update Save Karein</button>
+      </div>
+      <div id="fcLivePreview" style="margin-top:10px;padding:8px 10px;border-radius:6px;background:#111;border:1px dashed #444;font-size:13px;color:#fde68a;">
+        Abhi koi live update nahi hai.
+      </div>
+    </div>
+
+    <!-- 2. Guild Test List & Delete -->
+    <div style="padding:12px;border:1px solid #333;border-radius:8px;background:#1c1c1c;">
+      <h4 style="margin:0 0 8px;">Guild Test Entries (View & Delete)</h4>
+      <div id="fcGuildList"></div>
+    </div>
+  </div>
 </div>
 
 <script type="module">
-  import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  // Apna Owner PIN yahan set karein
-  const OWNER_PIN = "1234";
+  const OWNER_PASS = "Hunterbrotru";
 
-  // Page mein pehle se bane Firebase app se automatically connect hoga
-  const db = getDatabase();
-  const guildRef = ref(db, "guildTests");
+  const passInput = document.getElementById("fcPassInput");
+  const unlockBtn = document.getElementById("fcUnlockBtn");
+  const lockBtn = document.getElementById("fcLockBtn");
+  const statusMsg = document.getElementById("fcStatusMsg");
+  const panelBody = document.getElementById("fcPanelBody");
 
-  const pinInput = document.getElementById("ownerPinInput");
-  const unlockBtn = document.getElementById("ownerUnlockBtn");
-  const lockBtn = document.getElementById("ownerLockBtn");
-  const listBox = document.getElementById("ownerGuildList");
+  const scoreInput = document.getElementById("fcScoreInput");
+  const numberInput = document.getElementById("fcNumberInput");
+  const saveUpdateBtn = document.getElementById("fcSaveUpdateBtn");
+  const livePreview = document.getElementById("fcLivePreview");
+  const guildListBox = document.getElementById("fcGuildList");
 
   let isUnlocked = false;
-  let latestData = null;
+  let guildData = null;
+  let liveMetaData = null;
+  let db = null;
 
-  function renderEntries() {
-    if (!isUnlocked) {
-      listBox.innerHTML = "<p style='color:#aaa;font-size:14px;'>Guild test list dekhne ke liye Owner PIN daalkar Unlock karein.</p>";
+  function renderLivePreview() {
+    if (!liveMetaData || (!liveMetaData.scoreText && !liveMetaData.numberValue)) {
+      livePreview.textContent = "Abhi koi live update set nahi hai.";
       return;
     }
-    if (!latestData) {
-      listBox.innerHTML = "<p style='color:#aaa;font-size:14px;'>Abhi koi guild test form nahi aaya hai.</p>";
+    const part1 = liveMetaData.scoreText || "";
+    const part2 = liveMetaData.numberValue ? ` | ${liveMetaData.numberValue}` : "";
+    livePreview.textContent = `Live: ${part1}${part2}`;
+  }
+
+  function renderGuildList() {
+    if (!isUnlocked) return;
+
+    if (!guildData) {
+      guildListBox.innerHTML = "<p style='color:#aaa;font-size:14px;margin:0;'>Abhi koi guild test entry nahi hai.</p>";
       return;
     }
 
-    const entries = Object.entries(latestData);
-    listBox.innerHTML = entries.map(([id, item]) => {
+    const items = Object.entries(guildData);
+    guildListBox.innerHTML = items.map(([id, item]) => {
       const name = item?.name || item?.playerName || item?.ign || "Player";
       const uid = item?.uid || item?.ffId || item?.id || "-";
       const extra = item?.level ? ` | Level: ${item.level}` : "";
       return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border:1px solid #333;border-radius:8px;background:#1e1e1e;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border:1px solid #333;border-radius:8px;background:#141414;">
           <div style="font-size:14px;line-height:1.4;">
             <strong>${name}</strong> <span style="color:#bbb;">(ID: ${uid}${extra})</span>
           </div>
-          <button data-del-id="${id}" type="button" style="padding:6px 12px;border:none;border-radius:6px;background:#dc2626;color:#fff;cursor:pointer;">Delete</button>
+          <button data-del="${id}" type="button" style="padding:6px 12px;border:none;border-radius:6px;background:#dc2626;color:#fff;cursor:pointer;">Delete</button>
         </div>
       `;
     }).join("");
 
-    listBox.querySelectorAll("button[data-del-id]").forEach((btn) => {
+    guildListBox.querySelectorAll("button[data-del]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const entryId = btn.getAttribute("data-del-id");
-        const ok = confirm("Kya aap is guild form ko hamesha ke liye delete karna chahte hain?");
+        if (!db) {
+          statusMsg.style.color = "#f87171";
+          statusMsg.textContent = "Firebase database connected nahi hai.";
+          return;
+        }
+        const entryId = btn.getAttribute("data-del");
+        const ok = confirm("Kya aap is guild test form ko hamesha ke liye delete karna chahte hain?");
         if (!ok) return;
         try {
           await remove(ref(db, `guildTests/${entryId}`));
+          statusMsg.style.color = "#4ade80";
+          statusMsg.textContent = "Entry delete ho gayi.";
         } catch (err) {
-          alert("Delete karne mein dikkat aayi: " + err.message);
+          statusMsg.style.color = "#f87171";
+          statusMsg.textContent = "Delete error: " + err.message;
         }
       });
     });
   }
 
-  unlockBtn.addEventListener("click", () => {
-    if (pinInput.value.trim() === OWNER_PIN) {
+  function unlockPanel() {
+    const typed = String(passInput.value || "").trim();
+    if (typed === OWNER_PASS) {
       isUnlocked = true;
-      pinInput.style.display = "none";
+      passInput.style.display = "none";
       unlockBtn.style.display = "none";
       lockBtn.style.display = "inline-block";
-      renderEntries();
+      panelBody.style.display = "block";
+      statusMsg.style.color = "#4ade80";
+      statusMsg.textContent = "Owner Panel unlocked.";
+      renderLivePreview();
+      renderGuildList();
     } else {
-      alert("Galat PIN! Dobara try karein.");
+      panelBody.style.display = "none";
+      statusMsg.style.color = "#f87171";
+      statusMsg.textContent = "पिन इनकरेक्ट है। सही पिन डालकर Unlock करें।";
     }
+  }
+
+  unlockBtn.addEventListener("click", unlockPanel);
+  passInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") unlockPanel();
   });
 
   lockBtn.addEventListener("click", () => {
     isUnlocked = false;
-    pinInput.value = "";
-    pinInput.style.display = "inline-block";
+    passInput.value = "";
+    passInput.style.display = "inline-block";
     unlockBtn.style.display = "inline-block";
     lockBtn.style.display = "none";
-    renderEntries();
+    panelBody.style.display = "none";
+    statusMsg.style.color = "#cbd5e1";
+    statusMsg.textContent = "Panel locked.";
   });
 
-  onValue(guildRef, (snapshot) => {
-    latestData = snapshot.val();
-    renderEntries();
+  saveUpdateBtn.addEventListener("click", async () => {
+    if (!db) {
+      statusMsg.style.color = "#f87171";
+      statusMsg.textContent = "Firebase database connected nahi hai.";
+      return;
+    }
+    const scoreText = scoreInput.value.trim();
+    const numberValue = numberInput.value.trim();
+    try {
+      await set(ref(db, "ownerUpdates/live"), {
+        scoreText,
+        numberValue,
+        updatedAt: Date.now()
+      });
+      statusMsg.style.color = "#4ade80";
+      statusMsg.textContent = "Live update save ho gaya.";
+    } catch (err) {
+      statusMsg.style.color = "#f87171";
+      statusMsg.textContent = "Update save karne mein dikkat aayi: " + err.message;
+    }
   });
 
-  renderEntries();
+  try {
+    db = getDatabase();
+
+    onValue(
+      ref(db, "ownerUpdates/live"),
+      (snap) => {
+        liveMetaData = snap.val();
+        if (liveMetaData && !scoreInput.value && liveMetaData.scoreText) {
+          scoreInput.value = liveMetaData.scoreText;
+        }
+        if (liveMetaData && !numberInput.value && liveMetaData.numberValue) {
+          numberInput.value = liveMetaData.numberValue;
+        }
+        renderLivePreview();
+      },
+      (err) => {
+        statusMsg.style.color = "#f87171";
+        statusMsg.textContent = "Live update read error: " + err.message;
+      }
+    );
+
+    onValue(
+      ref(db, "guildTests"),
+      (snap) => {
+        guildData = snap.val();
+        renderGuildList();
+      },
+      (err) => {
+        statusMsg.style.color = "#f87171";
+        statusMsg.textContent = "Guild list read error: " + err.message;
+      }
+    );
+  } catch (err) {
+    statusMsg.style.color = "#f87171";
+    statusMsg.textContent = "Firebase init warning: " + err.message;
+  }
 </script>
 </body>
 </html>
