@@ -1,1843 +1,1356 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08111f">
-<title>FF HUNTER — Indian Gaming Community</title>
-<style>
-:root {
-  --bg: #080d17;
-  --panel: #101b2c;
-  --panel2: #14243a;
-  --red: #ff3b45;
-  --blue: #278cff;
-  --ink: #f5f8ff;
-  --muted: #a9b7ca;
-  --line: #263a55;
-  --saffron: #ff9933;
-  --white: #f8fafc;
-  --green: #138808;
-  --gold: #fbbf24;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background:
-    radial-gradient(circle at 8% 0%, rgba(255, 153, 51, 0.14) 0, transparent 32%),
-    radial-gradient(circle at 92% 4%, rgba(19, 136, 8, 0.14) 0, transparent 32%),
-    radial-gradient(circle at 50% 18%, #162844 0, transparent 42%),
-    var(--bg);
-  color: var(--ink);
-  font: 15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  min-height: 100vh;
-}
-a { color: #80bdff; text-decoration: none; }
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; border: 0; transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease; }
-button:active { transform: scale(0.98); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">HUNTER HUB</title>
+  <style>
+    :root {
+      --bg-dark: #0b0e11;
+      --bg-card: #141920;
+      --bg-card-2: #1b222c;
+      --orange: #ff6b00;
+      --orange-glow: rgba(255, 107, 0, 0.35);
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --danger: #ef4444;
+    }
 
-.topline {
-  height: 5px;
-  background: linear-gradient(90deg, var(--saffron) 0%, var(--saffron) 33.3%, var(--white) 33.3%, var(--white) 66.6%, var(--green) 66.6%, var(--green) 100%);
-  box-shadow: 0 2px 14px rgba(255, 153, 51, 0.35), 0 2px 14px rgba(19, 136, 8, 0.35);
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(8, 13, 23, 0.92);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px);
-}
-header::after {
-  content: "";
-  display: block;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,153,51,0.5), rgba(255,255,255,0.4), rgba(19,136,8,0.5), transparent);
-}
-.nav {
-  max-width: 1150px;
-  margin: auto;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 950;
-  letter-spacing: 1.5px;
-  font-size: 20px;
-  cursor: pointer;
-}
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: linear-gradient(145deg, var(--saffron) 0%, #101b2c 48%, var(--green) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  display: grid;
-  place-items: center;
-  font-weight: 1000;
-  color: #fff;
-  text-shadow: 0 1px 4px #000;
-}
-.brand-title { display: flex; flex-direction: column; line-height: 1.05; }
-.brand-title span {
-  background: linear-gradient(90deg, #ffae5c, #ffffff 50%, #4ade80);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.brand-sub { font-size: 9px; letter-spacing: 2.2px; color: var(--muted); font-weight: 800; }
+    body {
+      background: radial-gradient(circle at top, rgba(255, 107, 0, 0.15), transparent 45%),
+                  radial-gradient(circle at bottom right, rgba(22, 163, 74, 0.15), transparent 45%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
 
-.nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-.nav-pill {
-  background: #111d2f;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  padding: 7px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 700;
-}
-.nav-pill:hover, .nav-pill.active {
-  color: #fff;
-  border-color: var(--saffron);
-  background: linear-gradient(135deg, rgba(255,153,51,0.16), rgba(19,136,8,0.16));
-}
+    .hidden { display: none !important; }
 
-.header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.token-pill {
-  background: #132237;
-  border: 1px solid #2b4568;
-  padding: 6px 11px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 800;
-  color: #fde68a;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-}
-.btn {
-  border-radius: 11px;
-  padding: 10px 15px;
-  font-weight: 800;
-  font-size: 13px;
-  color: white;
-  background: linear-gradient(110deg, var(--blue), #1759bd);
-  box-shadow: 0 6px 20px rgba(20, 101, 195, 0.35);
-}
-.btn.red { background: linear-gradient(110deg, var(--red), #b81431); box-shadow: 0 6px 20px rgba(184, 20, 49, 0.35); }
-.btn.tiranga {
-  background: linear-gradient(110deg, #d97706, #15803d);
-  border: 1px solid rgba(255,255,255,0.2);
-}
-.btn.ghost { background: #17263a; border: 1px solid var(--line); box-shadow: none; color: #dbeafe; }
-.btn.sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+    /* Login Screen (Clean, No Ads) */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-.wrap { max-width: 1150px; margin: auto; padding: 22px 20px 64px; }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--orange);
+      border-bottom: 4px solid var(--green);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
 
-.view-page { display: none; animation: fadeIn 0.2s ease; }
-.view-page.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .brand-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: linear-gradient(90deg, rgba(255,107,0,0.2), rgba(22,163,74,0.2));
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 12px;
+    }
 
-.back-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  flex-wrap: wrap;
-}
-.back-bar h2 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 9px; }
+    .login-box h1 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
 
-.hero {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 24px;
-  align-items: center;
-  padding: 24px 0 30px;
-}
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #ffd19c;
-  font-weight: 900;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  font-size: 11px;
-  background: rgba(255, 153, 51, 0.1);
-  border: 1px solid rgba(255, 153, 51, 0.3);
-  padding: 5px 11px;
-  border-radius: 99px;
-}
-.hero h1 { font-size: clamp(34px, 5.5vw, 60px); line-height: 1.02; margin: 14px 0; }
-.hero h1 span {
-  background: linear-gradient(90deg, var(--saffron), #ffffff 48%, #4ade80);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.hero p { color: var(--muted); max-width: 540px; font-size: 15px; }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-.tricolor { display: flex; gap: 6px; margin-top: 18px; }
-.tricolor i { height: 4px; width: 52px; border-radius: 9px; }
-.tricolor i:nth-child(1) { background: var(--saffron); }
-.tricolor i:nth-child(2) { background: var(--white); }
-.tricolor i:nth-child(3) { background: var(--green); }
+    .login-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
 
-.hero-art { position: relative; }
-.hero-art-box {
-  border-radius: 22px;
-  border: 1px solid rgba(255,255,255,0.16);
-  background: linear-gradient(155deg, #13233b 0%, #0b1322 60%, #10241b 100%);
-  padding: 22px;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
-  position: relative;
-  overflow: hidden;
-}
-.hero-art-box img { width: 100%; border-radius: 16px; display: block; max-height: 360px; object-fit: cover; }
-.hero-badge-card { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.stat-mini {
-  background: rgba(8, 13, 23, 0.75);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px;
-  text-align: center;
-}
-.stat-mini b { display: block; font-size: 16px; color: #fff; }
-.stat-mini small { font-size: 11px; color: var(--muted); }
+    .btn-google {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--orange), #ea580c);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--orange-glow);
+    }
 
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 14px; }
-.section-head h2 { font-size: 22px; margin: 0; }
-.sub { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+    /* Top Bar & Menu Drawer */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(11, 14, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
 
-.hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.hub-card {
-  background: linear-gradient(145deg, #14243a, #0e1726);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 18px;
-  cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-  position: relative;
-  overflow: hidden;
-}
-.hub-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--saffron);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-}
-.hub-card .icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, rgba(255,153,51,0.18), rgba(19,136,8,0.18));
-  border: 1px solid rgba(255,255,255,0.12);
-  font-size: 21px;
-  margin-bottom: 12px;
-}
-.hub-card h3 { margin: 0 0 6px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; }
-.hub-card p { margin: 0; color: var(--muted); font-size: 12.5px; }
-.arrow-chip { font-size: 12px; color: #ffbe7b; font-weight: 800; }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-.sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-.sub-tab {
-  background: #101b2c;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  padding: 9px 14px;
-  border-radius: 11px;
-  font-size: 13px;
-  font-weight: 800;
-}
-.sub-tab.active {
-  background: linear-gradient(120deg, rgba(255,153,51,0.22), rgba(19,136,8,0.22));
-  border-color: var(--saffron);
-  color: #fff;
-}
+    .brand-title {
+      font-size: 18px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff8533, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-.panel { background: #0f1928; border: 1px solid var(--line); border-radius: 17px; padding: 18px; }
-.panel h3 { margin: 0 0 10px; font-size: 17px; }
-.field { display: grid; gap: 6px; margin: 11px 0; }
-.field label { font-size: 12px; color: var(--muted); font-weight: 700; }
-.field input, .field textarea, .field select {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #091321;
-  color: white;
-  outline: none;
-}
-.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--saffron); }
-.row { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
-.notice {
-  background: #132943;
-  border: 1px solid #28517b;
-  color: #c5ddf8;
-  padding: 12px;
-  border-radius: 12px;
-  font-size: 12.5px;
-}
-.notice.tiranga-box {
-  background: linear-gradient(135deg, rgba(255,153,51,0.1), rgba(19,136,8,0.1));
-  border-color: rgba(255,153,51,0.4);
-  color: #f1f5f9;
-}
-.list { display: grid; gap: 10px; }
-.list-item {
-  background: #111f31;
-  border: 1px solid var(--line);
-  padding: 13px;
-  border-radius: 13px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.list-item small { display: block; color: var(--muted); }
-.tag {
-  font-size: 11px;
-  padding: 4px 9px;
-  border-radius: 99px;
-  background: #1a3554;
-  color: #a8d2ff;
-  font-weight: 800;
-}
-.tag.gold { background: rgba(251, 191, 36, 0.16); color: #fde047; border: 1px solid rgba(251,191,36,0.35); }
-.tag.green { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
-.tag.saffron { background: rgba(255, 153, 51, 0.18); color: #fdba74; border: 1px solid rgba(255,153,51,0.35); }
+    .owner-pill {
+      background: linear-gradient(90deg, var(--orange), var(--green));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
 
-.winners-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
-.winner-card {
-  background: linear-gradient(160deg, #16263d, #0d1624);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 15px;
-  text-align: center;
-}
-.winner-card.rank-1 { border-color: #fbbf24; box-shadow: 0 0 24px rgba(251, 191, 36, 0.12); }
-.winner-card.rank-2 { border-color: #cbd5e1; }
-.winner-card.rank-3 { border-color: #d97706; }
-.winner-medal { font-size: 26px; margin-bottom: 4px; }
-.winner-prize { color: #4ade80; font-weight: 900; font-size: 15px; margin-top: 6px; }
+    .icon-btn {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-.insta-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
-.insta-card {
-  background: #0f1928;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.insta-head {
-  padding: 11px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-}
-.insta-author { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 13px; }
-.insta-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--saffron), var(--green));
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 900;
-}
-.insta-img { width: 100%; max-height: 260px; object-fit: cover; background: #091321; display: block; }
-.insta-body { padding: 13px 14px; }
-.insta-body p { margin: 6px 0 0; font-size: 13.5px; color: #e2e8f0; }
+    .drawer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      width: 295px;
+      max-width: calc(100vw - 24px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      z-index: 60;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
 
-.creator-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-.creator-card {
-  background: #111f31;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.creator-left { display: flex; align-items: center; gap: 11px; }
-.plat-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  font-weight: 900;
-  background: #1a3150;
-}
+    .drawer h3 {
+      font-size: 14px;
+      color: #ffb380;
+      margin-bottom: 6px;
+    }
 
-.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-.chip-btn {
-  background: #162740;
-  border: 1px solid var(--line);
-  color: #cbd5e1;
-  padding: 4px 10px;
-  border-radius: 99px;
-  font-size: 11.5px;
-  font-weight: 700;
-}
-.chip-btn:hover { border-color: var(--saffron); color: #fff; }
+    .err-text {
+      color: #f87171;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
 
-.adslot {
-  margin: 22px 0;
-  padding: 16px;
-  text-align: center;
-  border: 1px dashed #3e5270;
-  background: rgba(15, 25, 40, 0.55);
-  border-radius: 13px;
-  color: #8ea1bc;
-  font-size: 11.5px;
-  letter-spacing: 1.2px;
-}
+    .ok-text {
+      color: #4ade80;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
 
-footer {
-  border-top: 1px solid var(--line);
-  padding: 20px;
-  color: var(--muted);
-  text-align: center;
-  font-size: 12px;
-}
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
 
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.78);
-  display: none;
-  place-items: center;
-  z-index: 30;
-  padding: 16px;
-}
-.modal.open { display: grid; }
-.modalbox {
-  width: min(490px, 100%);
-  background: #101b2c;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 22px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-.modalbox h2 { margin-top: 0; }
+    /* Two Clean Ad Slots Inside App */
+    .ad-slot {
+      width: 100%;
+      min-height: 64px;
+      margin: 14px 0;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
 
-@media (max-width: 850px) {
-  .hero { grid-template-columns: 1fr; }
-  .hub-grid, .winners-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 580px) {
-  .hub-grid, .grid-2, .winners-grid { grid-template-columns: 1fr; }
-  .nav-pills { display: none; }
-  .wrap { padding: 16px 14px 50px; }
-}
-</style>
+    /* Wallet Style Hunter Tokens Card */
+    .wallet-card {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.22), rgba(20, 25, 32, 0.96) 50%, rgba(22, 163, 74, 0.22));
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wallet-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fdba74;
+      font-weight: 800;
+    }
+
+    .wallet-balance {
+      font-size: 28px;
+      font-weight: 900;
+      color: #4ade80;
+    }
+
+    .user-chip {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* Navigation Icons Grid */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .nav-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .nav-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-tile:hover { border-color: rgba(255, 107, 0, 0.55); }
+    .nav-tile:active { transform: scale(0.98); }
+
+    .nav-tile.featured {
+      grid-column: span 2;
+      background: linear-gradient(110deg, rgba(255, 107, 0, 0.25), rgba(22, 163, 74, 0.24));
+      border: 1.5px solid var(--orange);
+      box-shadow: 0 10px 26px rgba(255, 107, 0, 0.2);
+      padding: 20px 18px;
+    }
+
+    @media (min-width: 680px) {
+      .nav-tile.featured { grid-column: span 1; }
+    }
+
+    .tile-icon { font-size: 24px; display: block; margin-bottom: 6px; }
+    .tile-title { font-size: 16px; font-weight: 800; display: block; }
+    .tile-sub { font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    /* Section Panels */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .locked-rule {
+      background: rgba(22, 163, 74, 0.12);
+      border-left: 4px solid var(--green-bright);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .locked-rule ul {
+      margin-top: 6px;
+      padding-left: 18px;
+    }
+
+    .locked-rule li { margin-bottom: 4px; }
+
+    .owner-box {
+      background: rgba(255, 107, 0, 0.08);
+      border: 1px dashed rgba(255, 107, 0, 0.55);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .owner-box-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fdba74;
+      margin-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--orange), #ea580c);
+      color: #fff;
+    }
+
+    .btn-green { background: var(--green); color: #fff; }
+
+    .btn-ghost {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .list-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .st-Pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .st-Complete { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .st-Reject { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .st-Upcoming { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .st-Ongoing { background: rgba(255, 107, 0, 0.25); color: #fdba74; }
+
+    .chat-box {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .announce-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
 
-<div class="topline"></div>
-
-<header>
-  <div class="nav">
-    <div class="brand" onclick="switchView('home')">
-      <div class="brand-mark">FF</div>
-      <div class="brand-title">
-        <span id="hdrBrandName">FF HUNTER</span>
-        <div class="brand-sub" id="hdrBrandSub">INDIAN GAMING HUB · LIVE CLOUD</div>
-      </div>
+  <!-- 1. LOGIN SCREEN (No Ads) -->
+  <section id="login-screen">
+    <div class="login-box">
+      <div class="brand-badge">🇮🇳 INDIAN GAMING COMMUNITY</div>
+      <h1 id="login-brand-name">HUNTER HUB</h1>
+      <p>Google से साइन इन करें और गिल्ड टेस्ट, टूर्नामेंट, कम्युनिटी चैट व Hunter Tokens से जुड़ें।</p>
+      <button id="google-login-btn" class="btn-google">Google से लॉगिन करें</button>
     </div>
-
-    <div class="nav-pills">
-      <button class="nav-pill active" data-nav="home" onclick="switchView('home')">Home</button>
-      <button class="nav-pill" data-nav="tournaments" onclick="switchView('tournaments')">Tournaments</button>
-      <button class="nav-pill" data-nav="guild" onclick="switchView('guild')">Guild</button>
-      <button class="nav-pill" data-nav="posts" onclick="switchView('posts')">Owner Posts</button>
-      <button class="nav-pill" data-nav="creator" onclick="switchView('creator')">Creator</button>
-      <button class="nav-pill" data-nav="tokens" onclick="switchView('tokens')">Tokens</button>
-    </div>
-
-    <div class="header-right">
-      <div class="token-pill" onclick="switchView('tokens')" title="View Hunter Tokens">
-        🪙 <span id="hdrTokens">0</span>
-      </div>
-      <button class="btn sm ghost" id="ownerModeBtn" onclick="openOwnerModal()">Owner Lock</button>
-      <button class="btn sm red" id="authBtn" onclick="openLoginModal()">Google Login</button>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <section id="view-home" class="view-page active">
-    <div class="hero">
-      <div>
-        <div class="kicker">🇮🇳 Official Community Hub</div>
-        <h1>WELCOME TO<br><span id="heroBrandTitle">FF HUNTER</span></h1>
-        <p id="heroDescText">Apni Game UID save karein, community tournaments khelein, 1v2 Guild Test dekar squad join karein aur har match par Hunter Tokens kamayein.</p>
-        <div class="actions">
-          <button class="btn tiranga" onclick="switchView('tournaments')">🏆 Explore Tournaments</button>
-          <button class="btn ghost" onclick="openLoginModal()" id="heroProfileBtn">👤 Setup Player UID</button>
-          <button class="btn ghost owner-only" style="display:none" onclick="openOwnerSettings()">⚙️ Owner Settings</button>
-        </div>
-        <div class="tricolor"><i></i><i></i><i></i></div>
-      </div>
-
-      <div class="hero-art">
-        <div class="hero-art-box">
-          <img src="assets/ff-hunter-hero.jpg" alt="FF Hunter Artwork" onerror="this.style.display='none'">
-          <div style="text-align:center;padding:10px 4px 4px">
-            <span class="tag saffron">FREE FIRE &amp; BGMI COMMUNITY</span>
-            <h3 style="margin:10px 0 4px" id="arenaCardTitle">FF HUNTER ARENA</h3>
-            <p class="sub">Kisi bhi section icon par click karke uske dedicated page ke andar jayein.</p>
-          </div>
-          <div class="hero-badge-card">
-            <div class="stat-mini"><b id="statTokens">0</b><small>Your Tokens</small></div>
-            <div class="stat-mini"><b id="statJoinReward">+5 🪙</b><small>Per Tournament</small></div>
-            <div class="stat-mini"><b id="statFreeGoal">200 🪙</b><small>Free Entry Goal</small></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <div>
-        <h2>Select a Section</h2>
-        <p class="sub">Har icon par click karne par aap uske dedicated sub-section ke andar jayenge.</p>
-      </div>
-    </div>
-
-    <div class="hub-grid">
-      <div class="hub-card" onclick="switchView('tournaments')">
-        <div class="icon">🏆</div>
-        <h3>Tournaments <span class="arrow-chip">Open →</span></h3>
-        <p id="hubTournDesc">Upcoming &amp; Completed matches, Top 3 Winners, Prize Pool aur +5 Tokens per entry.</p>
-      </div>
-
-      <div class="hub-card" onclick="switchView('guild')">
-        <div class="icon">🛡️</div>
-        <h3>Guild &amp; 1v2 Test <span class="arrow-chip">Open →</span></h3>
-        <p>Guild UID copy karein, rules/improvements dekhein aur 1v2 Guild Test ke liye apply karein.</p>
-      </div>
-
-      <div class="hub-card" onclick="switchView('posts')">
-        <div class="icon">📸</div>
-        <h3>Owner Posts <span class="arrow-chip">Open →</span></h3>
-        <p>Instagram style feed jahan sirf Owner apni photo, aaj ka update ya aaj ka challenge post karte hain.</p>
-      </div>
-
-      <div class="hub-card" onclick="switchView('creator')">
-        <div class="icon">🎬</div>
-        <h3>Creator Links <span class="arrow-chip">Open →</span></h3>
-        <p>Sirf Owner ke official YouTube, Instagram, Facebook aur baaki creator channels ke links.</p>
-      </div>
-
-      <div class="hub-card" onclick="switchView('tokens')">
-        <div class="icon">🪙</div>
-        <h3>Token Rewards <span class="arrow-chip">Open →</span></h3>
-        <p id="hubTokenDesc">Apna token balance dekhein. 200 tokens poore hone par 1 Tournament Free Join karein.</p>
-      </div>
-
-      <div class="hub-card" onclick="openLoginModal()">
-        <div class="icon">👤</div>
-        <h3>Player Profile <span class="arrow-chip">Edit →</span></h3>
-        <p id="hubProfileSummary">Google Login karein aur Free Fire ya PUBG/BGMI UID ek baar save karein.</p>
-      </div>
-    </div>
-
-    <div class="adslot">ADVERTISEMENT SPACE · Clean Slot #1 (AdSense Ready)</div>
   </section>
 
-  <section id="view-tournaments" class="view-page">
-    <div class="back-bar">
-      <h2>🏆 Tournament Arena</h2>
-      <div class="row">
-        <button class="btn sm tiranga owner-only" style="display:none" onclick="openOwnerSettings()">⚙️ Edit Token Limits</button>
-        <button class="btn sm ghost" onclick="switchView('home')">← Back to Home</button>
+  <!-- 2. MAIN APP -->
+  <div id="app-screen" class="hidden">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span id="header-brand-name" class="brand-title">HUNTER HUB</span>
+        <span id="owner-badge" class="owner-pill hidden">OWNER ACTIVE</span>
       </div>
-    </div>
+      <button id="menu-toggle-btn" class="icon-btn" aria-label="Menu">☰</button>
+    </header>
 
-    <div class="panel" style="margin-bottom:16px">
-      <div class="row" style="justify-content:space-between">
+    <!-- Hamburger Menu with One-Time Session Owner PIN -->
+    <aside id="menu-drawer" class="drawer hidden">
+      <h3>मेनू और Owner Access</h3>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+        सही पिन डालते ही आप उसी जगह Owner बन जाएँगे। पेज रीफ्रेश या बंद होने पर यह अपने आप हट जाएगा।
+      </p>
+      <div id="owner-pin-form">
+        <input id="owner-pin-input" type="password" placeholder="Owner PIN दर्ज करें" />
+        <button id="owner-pin-submit" class="btn btn-primary" style="width:100%;">Owner बनें</button>
+      </div>
+      <div id="owner-active-controls" class="hidden">
+        <p class="ok-text">✓ Owner Mode इस सेशन के लिए चालू है।</p>
+        <button id="owner-exit-btn" class="btn btn-ghost" style="width:100%; margin-bottom:8px;">Owner Mode बंद करें</button>
+      </div>
+      <div id="pin-feedback"></div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+      <button id="logout-btn" class="btn btn-danger" style="width:100%;">लॉगआउट</button>
+    </aside>
+
+    <main class="container">
+      <!-- Ad Slot 1 -->
+      <div class="ad-slot" id="ad-slot-1">Ad Slot 1 — Approved AdSense Banner Placeholders Will Render Here</div>
+
+      <!-- Hunter Tokens Wallet Card -->
+      <section class="wallet-card">
         <div>
-          <h3 style="margin:0">👑 Top 3 Winners &amp; Prize Pool</h3>
-          <p class="sub">Owner dwara update kiye gaye latest tournament champions</p>
+          <div class="wallet-label">🪙 Hunter Tokens Wallet</div>
+          <div id="token-balance" class="wallet-balance">0 Tokens</div>
+          <div id="token-rules-preview" style="font-size:12px; color:var(--text-muted); margin-top:4px;"></div>
         </div>
-        <button class="btn sm tiranga owner-only" style="display:none" onclick="openWinnersEditor()">✏️ Update Top 3 Winners</button>
-      </div>
-      <div class="winners-grid" id="winnersContainer"></div>
-    </div>
-
-    <div class="sub-tabs">
-      <button class="sub-tab active" onclick="switchTournTab('upcoming', this)">🔥 Upcoming Tournaments</button>
-      <button class="sub-tab" onclick="switchTournTab('completed', this)">✅ Completed Tournaments</button>
-      <button class="sub-tab owner-only" style="display:none" onclick="switchTournTab('manage', this)">➕ Add Tournament (Owner)</button>
-    </div>
-
-    <div id="tourn-tab-upcoming">
-      <div class="notice tiranga-box" style="margin-bottom:12px" id="tournTokenBanner"></div>
-      <div class="list" id="upcomingTournList"></div>
-    </div>
-
-    <div id="tourn-tab-completed" style="display:none">
-      <div class="list" id="completedTournList"></div>
-    </div>
-
-    <div id="tourn-tab-manage" style="display:none">
-      <div class="panel">
-        <h3>➕ Naya Tournament Publish Karein</h3>
-        <div class="grid-2">
-          <div class="field"><label>Tournament Title</label><input id="newTTitle" placeholder="e.g. Sunday Solo Clash #12"></div>
-          <div class="field"><label>Game Mode</label><select id="newTGame"><option>Free Fire</option><option>PUBG / BGMI</option></select></div>
-          <div class="field"><label>Date &amp; Time</label><input id="newTDate" placeholder="e.g. Sunday, 7:00 PM IST"></div>
-          <div class="field"><label>Prize Pool</label><input id="newTPrize" placeholder="e.g. ₹500 + 200 Diamonds"></div>
-          <div class="field">
-            <label>Is Tournament ki Free Entry Token Limit (Optional)</label>
-            <input type="number" id="newTFreeCost" placeholder="e.g. 200 ya 400">
-          </div>
-          <div class="field">
-            <label>Join Reward Tokens (Optional)</label>
-            <input type="number" id="newTJoinReward" placeholder="e.g. 5">
-          </div>
+        <div class="user-chip">
+          <div id="user-name" style="font-size:14px; font-weight:700;">Player</div>
+          <div id="user-email" style="font-size:11px; color:var(--text-muted);"></div>
         </div>
-        <button class="btn tiranga" onclick="addTournament()">Publish Tournament</button>
-      </div>
-    </div>
+      </section>
 
-    <div class="adslot">ADVERTISEMENT SPACE · Tournament Banner Slot (AdSense Ready)</div>
-  </section>
+      <!-- Main Navigation Icons -->
+      <section class="nav-grid">
+        <button class="nav-tile featured" data-section="guild">
+          <span class="tile-icon">🛡️</span>
+          <span class="tile-title">Guild Entry Test Form</span>
+          <span class="tile-sub">Rules • 1v1–1v4 • Role • IGN & UID</span>
+        </button>
 
-  <section id="view-guild" class="view-page">
-    <div class="back-bar">
-      <h2>🛡️ FF HUNTER Guild Hub</h2>
-      <button class="btn sm ghost" onclick="switchView('home')">← Back to Home</button>
-    </div>
+        <button class="nav-tile" data-section="tournaments">
+          <span class="tile-icon">🏆</span>
+          <span class="tile-title">Tournaments</span>
+          <span class="tile-sub">Upcoming • Ongoing • Pending</span>
+        </button>
 
-    <div class="grid-2">
-      <div class="panel">
-        <h3>📋 Official Guild UID &amp; 1v2 Test Rules</h3>
-        <div class="list-item" style="margin:12px 0">
+        <button class="nav-tile" data-section="chat">
+          <span class="tile-icon">💬</span>
+          <span class="tile-title">Community Chat</span>
+          <span class="tile-sub">लाइव चैट (1 घंटे में ऑटो-डिलीट)</span>
+        </button>
+
+        <button class="nav-tile" data-section="tokens">
+          <span class="tile-icon">🪙</span>
+          <span class="tile-title">Token System</span>
+          <span class="tile-sub">कैसे और कितने टोकन मिलेंगे</span>
+        </button>
+
+        <button class="nav-tile" data-section="announcements">
+          <span class="tile-icon">📢</span>
+          <span class="tile-title">Announcements</span>
+          <span class="tile-sub">सिर्फ़ फ़ोटो (1–2 दिन में हटेंगी)</span>
+        </button>
+
+        <button class="nav-tile" data-section="owner-details">
+          <span class="tile-icon">🔗</span>
+          <span class="tile-title">Owner Details</span>
+          <span class="tile-sub">FB • YouTube • Insta • WhatsApp</span>
+        </button>
+      </section>
+
+      <!-- SECTION A: GUILD HUB, RULES & ENTRY TEST FORM -->
+      <section id="sec-guild" class="panel hidden">
+        <div class="panel-head">
           <div>
-            <small>OWNER GUILD UID (Copy karke game mein search karein)</small>
-            <b style="font-size:19px;letter-spacing:1.2px;color:#fde047" id="guildUidText">3048291054</b>
+            <h2 id="display-guild-name">गिल्ड हब</h2>
+            <p style="font-size:13px; color:var(--text-muted);">
+              Guild UID: <strong id="display-guild-uid" style="color:#fdba74;">---</strong>
+              <button id="copy-guild-uid-btn" class="btn btn-ghost" style="padding:3px 8px; font-size:11px; margin-left:6px;">UID कॉपी</button>
+            </p>
           </div>
-          <button class="btn sm" onclick="copyGuildUid()">📋 Copy UID</button>
+          <button class="btn btn-ghost close-sec-btn">बंद करें</button>
         </div>
 
-        <div class="owner-only" style="display:none;margin-bottom:14px;padding:12px;background:#091321;border-radius:12px;border:1px solid var(--saffron)">
-          <label style="font-size:12px;color:#ffd19c;font-weight:700">✏️ Owner: Apna Guild UID Badlein</label>
-          <div class="row" style="margin-top:6px">
-            <input id="editGuildUidInput" style="flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#101b2c;color:#fff" placeholder="Naya Guild UID daalein">
-            <button class="btn sm tiranga" onclick="updateGuildUid()">Save Guild UID</button>
-          </div>
+        <!-- Locked Guild Rules & Heading inside Guild Section -->
+        <div class="locked-rule">
+          <strong>गिल्ड एंट्री करने के लिए फॉर्म भरें यहां।</strong>
+          <ul>
+            <li>हर प्लेयर का सम्मान (Respect) करें।</li>
+            <li>कोई भी किसी को गाली नहीं देगा।</li>
+            <li>सबके साथ अच्छे से रहें और खेलें।</li>
+            <li>गिल्ड ग्लोरी दें — हर हफ़्ते <strong>1000 ग्लोरी</strong> होना ज़रूरी है।</li>
+          </ul>
         </div>
 
-        <div class="notice tiranga-box" style="margin-bottom:12px">
-          ⚔️ <b>GUILD TEST FORMAT: 1v2 (One vs Two)</b><br>
-          Guild mein entry ke liye aapka <b>1v2 Custom Room Test</b> liya jayega. Test mein movement, headshot accuracy aur survival teamwork dekha jayega.
+        <!-- Owner-only Guild Name & UID Editor -->
+        <div id="owner-guild-meta-box" class="owner-box hidden">
+          <div class="owner-box-title">👑 Owner Control — गिल्ड नाम व UID बदलें</div>
+          <div class="form-grid two-col">
+            <div>
+              <label>गिल्ड का नाम</label>
+              <input id="edit-guild-name" type="text" />
+            </div>
+            <div>
+              <label>गिल्ड UID</label>
+              <input id="edit-guild-uid" type="text" />
+            </div>
+          </div>
+          <button id="save-guild-meta-btn" class="btn btn-green">गिल्ड डिटेल्स सेव करें</button>
         </div>
 
-        <div class="row" style="justify-content:space-between;margin:14px 0 8px">
-          <h4 style="margin:0">📌 Guild Improvement &amp; Requirements</h4>
-          <button class="btn sm ghost owner-only" style="display:none" onclick="toggleRulesEditor()">✏️ Edit Rules</button>
-        </div>
-
-        <ul id="guildRulesList" style="margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;display:grid;gap:6px"></ul>
-
-        <div id="guildRulesEditorBox" style="display:none;margin-top:10px">
-          <textarea id="guildRulesTextarea" rows="4" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#091321;color:#fff"></textarea>
-          <button class="btn sm tiranga" style="margin-top:6px" onclick="saveGuildRules()">Save Rules</button>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>📩 Join Guild &amp; Apply for 1v2 Test</h3>
-        <p class="sub">Upar Owner ki Guild UID dekhne ke baad, neeche <b>apna Game Name aur apni Player UID</b> daalein taaki aapka 1v2 Guild Test liya ja sake.</p>
-
-        <form id="guildApplyForm" style="margin-top:12px">
-          <div class="field">
-            <label>Selected Game</label>
-            <select id="guildGame">
-              <option value="Free Fire">Free Fire</option>
-              <option value="PUBG / BGMI">PUBG / BGMI</option>
-            </select>
+        <!-- Member Guild Entry Form -->
+        <form id="guild-test-form">
+          <div class="form-grid two-col">
+            <div>
+              <label>मैच मोड (कौन सा मारोगे?)</label>
+              <select id="guild-mode" required>
+                <option value="1v1">1v1</option>
+                <option value="1v2">1v2</option>
+                <option value="1v3">1v3</option>
+                <option value="1v4">1v4</option>
+              </select>
+            </div>
+            <div>
+              <label>कैटेगरी / रोल</label>
+              <select id="guild-role" required>
+                <option value="कोरर (Rusher)">कोरर (Rusher)</option>
+                <option value="स्नाइपर (Sniper)">स्नाइपर (Sniper)</option>
+                <option value="सपोर्टर (Supporter)">सपोर्टर (Supporter)</option>
+                <option value="ज़ोन पुशर (Zone Pusher)">ज़ोन पुशर (Zone Pusher)</option>
+              </select>
+            </div>
+            <div>
+              <label>Game Name (IGN)</label>
+              <input id="guild-ign" type="text" placeholder="अपना इन-गेम नाम लिखें" required />
+            </div>
+            <div>
+              <label>Game UID</label>
+              <input id="guild-uid" type="text" placeholder="अपना गेम UID लिखें" required />
+            </div>
           </div>
-          <div class="field">
-            <label>Aapka In-Game Name</label>
-            <input id="guildPlayerName" placeholder="Apna Game Name likhein" required>
-          </div>
-          <div class="field">
-            <label>Aapki Player UID</label>
-            <input id="guildPlayerUid" inputmode="numeric" placeholder="Apni Player UID daalein" required>
-          </div>
-          <div class="field">
-            <label>Contact (Instagram / WhatsApp / Discord)</label>
-            <input id="guildContact" placeholder="e.g. @your_insta ya contact details" required>
-          </div>
-          <div class="field">
-            <label>1v2 Test Timing &amp; Role (Rusher / Sniper / Support)</label>
-            <input id="guildNote" placeholder="e.g. Sham 6 baje free hoon, Rusher role" required>
-          </div>
-          <button class="btn tiranga" type="submit" style="width:100%" id="guildSubmitBtn">Submit for 1v2 Guild Test (+10 Tokens)</button>
+          <button type="submit" class="btn btn-primary">फॉर्म सबमिट करें</button>
         </form>
 
-        <div id="guildApplicationsBox" style="margin-top:14px"></div>
-      </div>
-    </div>
-  </section>
+        <h3 style="font-size:15px; margin-top:18px;">आवेदकों की लिस्ट (Applications)</h3>
+        <div id="guild-entries-list"></div>
+      </section>
 
-  <section id="view-posts" class="view-page">
-    <div class="back-bar">
-      <h2>📸 Owner Posts &amp; Daily Challenges</h2>
-      <button class="btn sm ghost" onclick="switchView('home')">← Back to Home</button>
-    </div>
-
-    <div class="panel owner-only" style="display:none;margin-bottom:18px;border-color:var(--saffron)">
-      <h3>✍️ Create New Owner Post (Sirf Owner ke liye)</h3>
-      <div class="grid-2">
-        <div class="field">
-          <label>Post Category</label>
-          <select id="postType">
-            <option value="Aaj Ka Challenge">🔥 Aaj Ka Challenge</option>
-            <option value="Aaj Ka Update">📢 Aaj Ka Update</option>
-            <option value="Community Photo">📸 Community Photo</option>
-          </select>
+      <!-- SECTION B: TOURNAMENTS -->
+      <section id="sec-tournaments" class="panel hidden">
+        <div class="panel-head">
+          <h2>🏆 Tournaments</h2>
+          <button class="btn btn-ghost close-sec-btn">बंद करें</button>
         </div>
-        <div class="field">
-          <label>Photo Upload (Optional)</label>
-          <input type="file" id="postImageFile" accept="image/*">
-        </div>
-      </div>
-      <div class="field">
-        <label>Caption / Challenge Details</label>
-        <textarea id="postCaption" rows="2" placeholder="Aaj ka challenge ya update likhein..."></textarea>
-      </div>
-      <button class="btn tiranga" onclick="publishOwnerPost()">Publish Post</button>
-    </div>
 
-    <div class="notice" style="margin-bottom:14px">
-      🔒 Yeh section Instagram feed ki tarah hai—yahan sirf <b>Owner</b> apni photo, aaj ka update aur aaj ka challenge post kar sakte hain.
-    </div>
-
-    <div class="insta-feed" id="ownerPostsFeed"></div>
-  </section>
-
-  <section id="view-creator" class="view-page">
-    <div class="back-bar">
-      <h2>🎬 Official Creator Channels</h2>
-      <button class="btn sm ghost" onclick="switchView('home')">← Back to Home</button>
-    </div>
-
-    <div class="panel owner-only" style="display:none;margin-bottom:18px;border-color:var(--green)">
-      <h3>➕ Owner Creator Link Add Karein (Sirf Owner ke liye)</h3>
-      <div class="grid-2" style="margin-top:8px">
-        <div class="field">
-          <label>Channel / Page Link (URL)</label>
-          <input id="creatorUrlInput" placeholder="https://youtube.com/@...">
-        </div>
-        <div class="field">
-          <label>Platform Name (e.g. YouTube, Instagram, Facebook)</label>
-          <input id="creatorPlatformInput" placeholder="YouTube">
-        </div>
-      </div>
-      <button class="btn tiranga" onclick="addCreatorLink()">Add Official Link &amp; Auto-Generate Icon</button>
-    </div>
-
-    <div class="notice tiranga-box" style="margin-bottom:14px" id="creatorSubBanner"></div>
-
-    <div class="creator-grid" id="creatorLinksContainer"></div>
-  </section>
-
-  <section id="view-tokens" class="view-page">
-    <div class="back-bar">
-      <h2>🪙 Hunter Tokens &amp; Free Entry</h2>
-      <div class="row">
-        <button class="btn sm tiranga owner-only" style="display:none" onclick="openOwnerSettings()">⚙️ Edit Token Settings</button>
-        <button class="btn sm ghost" onclick="switchView('home')">← Back to Home</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="panel">
-        <h3>Your Token Wallet</h3>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0;padding:16px;background:#091321;border-radius:14px;border:1px solid var(--line);flex-wrap:wrap;gap:10px">
-          <div>
-            <small style="color:var(--muted)">CURRENT BALANCE</small>
-            <div style="font-size:36px;font-weight:950;color:#fde047"><span id="walletTokens">0</span> 🪙</div>
+        <div id="owner-tournament-box" class="owner-box hidden">
+          <div class="owner-box-title">👑 Owner Control — नया टूर्नामेंट जोड़ें</div>
+          <div class="form-grid two-col">
+            <div>
+              <label>टूर्नामेंट का नाम</label>
+              <input id="tourney-title" type="text" placeholder="जैसे: FF HUNTER Custom Cup" />
+            </div>
+            <div>
+              <label>स्टेटस</label>
+              <select id="tourney-status">
+                <option value="Upcoming">Upcoming</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+            <div>
+              <label>समय / तारीख / स्कोर अपडेट</label>
+              <input id="tourney-info" type="text" placeholder="जैसे: आज रात 8 बजे • Score: 120" />
+            </div>
+            <div>
+              <label>टोकन रिवॉर्ड (वैकल्पिक)</label>
+              <input id="tourney-tokens" type="number" min="0" value="0" />
+            </div>
           </div>
-          <div id="eligibilityBadge"></div>
+          <button id="add-tourney-btn" class="btn btn-green">टूर्नामेंट जोड़ें</button>
         </div>
 
-        <p class="sub" style="margin-bottom:12px" id="walletRuleDescription"></p>
+        <div id="tournaments-list"></div>
+      </section>
 
-        <div class="row">
-          <button class="btn sm" id="claimYtBtn" onclick="claimYoutubeSub()">▶ Claim YouTube Subscribe (+15 🪙)</button>
-          <button class="btn sm ghost" id="walletJoinTournBtn" onclick="switchView('tournaments')">🏆 Join Tournament (+5 🪙)</button>
+      <!-- SECTION C: COMMUNITY CHAT (1-Hour Auto Delete) -->
+      <section id="sec-chat" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>💬 Community Chat</h2>
+            <p style="font-size:12px; color:var(--text-muted);">मैसेज भेजने के 1 घंटे बाद अपने आप हट जाते हैं।</p>
+          </div>
+          <button class="btn btn-ghost close-sec-btn">बंद करें</button>
         </div>
-      </div>
 
-      <div class="panel">
-        <h3>📜 Token Activity History</h3>
-        <div class="list" id="tokenHistoryList" style="margin-top:10px"></div>
-      </div>
-    </div>
-  </section>
-</main>
+        <div id="chat-messages" class="chat-box"></div>
 
-<footer>
-  <span id="footerBrand">FF HUNTER</span> · Indian Gaming Community · Unofficial community hub, not affiliated with Garena or Krafton.
-</footer>
+        <form id="chat-form" style="display:flex; gap:8px;">
+          <input id="chat-input" type="text" placeholder="मैसेज लिखें..." required />
+          <button type="submit" class="btn btn-primary">भेजें</button>
+        </form>
+      </section>
 
-<div class="modal" id="loginModal" onclick="if(event.target===this)closeModal('loginModal')">
-  <div class="modalbox">
-    <button style="float:right;background:none;color:white;font-size:22px" onclick="closeModal('loginModal')">×</button>
-    <h2>👤 Google Login &amp; Game UID</h2>
-    <form id="playerAuthForm" style="margin-top:12px">
-      <div class="field">
-        <label>Google Email ID</label>
-        <input type="email" id="userEmail" placeholder="example@gmail.com" required>
-      </div>
-      <div class="field">
-        <label>Aap Kaunsa Game Khelte Hain?</label>
-        <select id="userGame" required>
-          <option value="Free Fire">Free Fire / Free Fire MAX</option>
-          <option value="PUBG / BGMI">PUBG / BGMI</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>In-Game Name</label>
-        <input id="userGameName" placeholder="e.g. FF HUNTER" required>
-      </div>
-      <div class="field">
-        <label>Player UID</label>
-        <input id="userGameUid" inputmode="numeric" placeholder="Enter your UID" required>
-      </div>
-      <button class="btn tiranga" type="submit" style="width:100%">Save Google Profile &amp; UID</button>
-    </form>
+      <!-- SECTION D: TOKEN SYSTEM & EDITABLE TOKEN REWARDS -->
+      <section id="sec-tokens" class="panel hidden">
+        <div class="panel-head">
+          <h2>🪙 Token System</h2>
+          <button class="btn btn-ghost close-sec-btn">बंद करें</button>
+        </div>
+
+        <p style="font-size:14px; margin-bottom:10px;">
+          किस काम या टास्क पर कितने <strong>Hunter Tokens</strong> मिलते हैं:
+        </p>
+        <div id="token-rewards-list"></div>
+
+        <div id="owner-token-box" class="owner-box hidden">
+          <div class="owner-box-title">👑 Owner Control — टोकन नियम जोड़ें या हटाएँ</div>
+          <div class="form-grid two-col">
+            <div>
+              <label>किस काम / एक्शन पर टोकन मिलेगा</label>
+              <input id="token-rule-action" type="text" placeholder="जैसे: गिल्ड टेस्ट पास करने पर" />
+            </div>
+            <div>
+              <label>कितने टोकन मिलेंगे</label>
+              <input id="token-rule-amount" type="number" min="0" placeholder="जैसे: 50" />
+            </div>
+          </div>
+          <button id="save-token-rule-btn" class="btn btn-green">टोकन नियम सेव करें</button>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+          <div class="owner-box-title">👑 किसी यूज़र के टोकन जोड़ें या घटाएँ</div>
+          <div class="form-grid two-col">
+            <div>
+              <label>यूज़र ईमेल</label>
+              <input id="grant-user-email" type="email" placeholder="player@example.com" />
+            </div>
+            <div>
+              <label>टोकन (+/- में लिखें, जैसे 25 या -10)</label>
+              <input id="grant-token-delta" type="number" placeholder="25" />
+            </div>
+          </div>
+          <button id="grant-token-btn" class="btn btn-primary">टोकन अपडेट करें</button>
+        </div>
+      </section>
+
+      <!-- SECTION E: ANNOUNCEMENTS (Photo Only, 1 or 2 Days Expiry) -->
+      <section id="sec-announcements" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>📢 Announcements</h2>
+            <p style="font-size:12px; color:var(--text-muted);">सिर्फ़ फ़ोटो पोस्ट (वीडियो नहीं) — 1 या 2 दिन बाद अपने आप हट जाती है।</p>
+          </div>
+          <button class="btn btn-ghost close-sec-btn">बंद करें</button>
+        </div>
+
+        <div id="owner-announce-box" class="owner-box hidden">
+          <div class="owner-box-title">👑 Owner Control — फ़ोटो अनाउंसमेंट पोस्ट करें</div>
+          <div class="form-grid two-col">
+            <div>
+              <label>फ़ोटो चुनें (केवल इमेज फ़ाइल)</label>
+              <input id="announce-file" type="file" accept="image/*" />
+            </div>
+            <div>
+              <label>कितने दिन बाद हटेगी?</label>
+              <select id="announce-days">
+                <option value="1">1 दिन बाद</option>
+                <option value="2" selected>2 दिन बाद</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>कैप्शन / नोट</label>
+            <input id="announce-caption" type="text" placeholder="छोटा सा संदेश लिखें..." />
+          </div>
+          <button id="post-announce-btn" class="btn btn-green">फ़ोटो पोस्ट करें</button>
+        </div>
+
+        <div id="announcements-list"></div>
+      </section>
+
+      <!-- SECTION F: OWNER DETAILS & SUPPORT LINKS -->
+      <section id="sec-owner-details" class="panel hidden">
+        <div class="panel-head">
+          <h2>🔗 Owner Details</h2>
+          <button class="btn btn-ghost close-sec-btn">बंद करें</button>
+        </div>
+
+        <div id="owner-links-view" class="list-item"></div>
+
+        <div id="owner-links-edit-box" class="owner-box hidden">
+          <div class="owner-box-title">👑 Owner Control — सोशल व सपोर्ट लिंक अपडेट करें</div>
+          <div class="form-grid two-col">
+            <div>
+              <label>Facebook लिंक</label>
+              <input id="inp-fb" type="url" placeholder="https://facebook.com/..." />
+            </div>
+            <div>
+              <label>YouTube लिंक</label>
+              <input id="inp-yt" type="url" placeholder="https://youtube.com/..." />
+            </div>
+            <div>
+              <label>Instagram लिंक</label>
+              <input id="inp-ig" type="url" placeholder="https://instagram.com/..." />
+            </div>
+            <div>
+              <label>WhatsApp नंबर (वैकल्पिक — चाहें तो डालें)</label>
+              <input id="inp-wa" type="text" placeholder="जैसे: 919876543210 या खाली छोड़ें" />
+            </div>
+          </div>
+          <button id="save-owner-links-btn" class="btn btn-green">लिंक सेव करें</button>
+        </div>
+      </section>
+
+      <!-- Ad Slot 2 -->
+      <div class="ad-slot" id="ad-slot-2">Ad Slot 2 — Approved AdSense Banner Placeholders Will Render Here</div>
+    </main>
   </div>
-</div>
 
-<div class="modal" id="ownerModal" onclick="if(event.target===this)closeModal('ownerModal')">
-  <div class="modalbox">
-    <button style="float:right;background:none;color:white;font-size:22px" onclick="closeModal('ownerModal')">×</button>
-    <h2>🔐 Owner Control Access</h2>
-    <div id="ownerLockedView">
-      <div class="field">
-        <label>Owner PIN</label>
-        <input type="password" id="ownerPinInput" placeholder="Enter Owner PIN (Default: 1234)">
-      </div>
-      <button class="btn tiranga" style="width:100%" onclick="unlockOwner()">Unlock Owner Mode</button>
-    </div>
-    <div id="ownerUnlockedView" style="display:none">
-      <div class="notice tiranga-box" style="margin-bottom:12px">✅ Owner Mode Active hai!</div>
-      <div class="row" style="margin-bottom:10px">
-        <button class="btn tiranga" style="flex:1" onclick="closeModal('ownerModal');openOwnerSettings()">⚙️ Open Owner Settings</button>
-      </div>
-      <button class="btn red" style="width:100%" onclick="lockOwner()">Lock Owner Mode</button>
-    </div>
-  </div>
-</div>
+  <!-- Firebase Modular SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      push,
+      update,
+      remove,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-<div class="modal" id="ownerSettingsModal" onclick="if(event.target===this)closeModal('ownerSettingsModal')">
-  <div class="modalbox">
-    <button style="float:right;background:none;color:white;font-size:22px" onclick="closeModal('ownerSettingsModal')">×</button>
-    <h2>⚙️ Owner Control Settings</h2>
-    <div class="field">
-      <label>🎟️ Free Tournament Entry ke liye kitne Tokens lagenge?</label>
-      <input type="number" id="setFreeEntryCost" min="1" placeholder="e.g. 200">
-      <div class="chip-row">
-        <button type="button" class="chip-btn" onclick="document.getElementById('setFreeEntryCost').value=100">100 Tokens</button>
-        <button type="button" class="chip-btn" onclick="document.getElementById('setFreeEntryCost').value=200">200 Tokens</button>
-        <button type="button" class="chip-btn" onclick="document.getElementById('setFreeEntryCost').value=400">400 Tokens</button>
-      </div>
-    </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCOQiuJ_bnYB_MK4ErRK26K7Lb0W1KY2y4",
+      authDomain: "hunter-hub-e2eb7.firebaseapp.com",
+      databaseURL: "https://hunter-hub-e2eb7-default-rtdb.firebaseio.com",
+      projectId: "hunter-hub-e2eb7",
+      storageBucket: "hunter-hub-e2eb7.firebasestorage.app",
+      messagingSenderId: "975478823124",
+      appId: "1:975478823124:web:379e5b912b0a221660c341",
+      measurementId: "G-ZQVNV069L6"
+    };
 
-    <div class="grid-2">
-      <div class="field">
-        <label>🏆 Tournament Join par kitne Tokens milenge?</label>
-        <input type="number" id="setTournJoinReward" min="0" placeholder="e.g. 5">
-      </div>
-      <div class="field">
-        <label>🛡️ 1v2 Guild Apply par kitne Tokens milenge?</label>
-        <input type="number" id="setGuildJoinReward" min="0" placeholder="e.g. 10">
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>▶ YouTube Subscribe par kitne Tokens milenge?</label>
-        <input type="number" id="setYtSubReward" min="0" placeholder="e.g. 15">
-      </div>
-      <div class="field">
-        <label>🔐 Naya Owner PIN</label>
-        <input type="text" id="setOwnerPin" placeholder="e.g. 1234">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>🏷️ Website / Brand Name</label>
-      <input type="text" id="setBrandName" placeholder="FF HUNTER">
-    </div>
-
-    <button class="btn tiranga" style="width:100%" onclick="saveOwnerSettings()">Save All Settings</button>
-  </div>
-</div>
-
-<div class="modal" id="winnersModal" onclick="if(event.target===this)closeModal('winnersModal')">
-  <div class="modalbox">
-    <button style="float:right;background:none;color:white;font-size:22px" onclick="closeModal('winnersModal')">×</button>
-    <h2>👑 Update Top 3 Winners &amp; Prize Pool</h2>
-    <div class="field"><label>🥇 1st Winner Name</label><input id="w1Name"></div>
-    <div class="field"><label>🥇 1st Winner Prize</label><input id="w1Prize"></div>
-    <div class="field"><label>🥈 2nd Winner Name</label><input id="w2Name"></div>
-    <div class="field"><label>🥈 2nd Winner Prize</label><input id="w2Prize"></div>
-    <div class="field"><label>🥉 3rd Winner Name</label><input id="w3Name"></div>
-    <div class="field"><label>🥉 3rd Winner Prize</label><input id="w3Prize"></div>
-    <button class="btn tiranga" style="width:100%" onclick="saveWinners()">Save Winners List</button>
-  </div>
-</div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCOQiuJ_bnYB_MK4ErRK26K7Lb0W1KY2y4",
-    authDomain: "hunter-hub-e2eb7.firebaseapp.com",
-    databaseURL: "https://hunter-hub-e2eb7-default-rtdb.firebaseio.com",
-    projectId: "hunter-hub-e2eb7",
-    storageBucket: "hunter-hub-e2eb7.firebasestorage.app",
-    messagingSenderId: "975478823124",
-    appId: "1:975478823124:web:379e5b912b0a221660c341",
-    measurementId: "G-ZQVNV069L6"
-  };
-
-  try {
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getDatabase(app);
+    const provider = new GoogleAuthProvider();
 
-    window.__ffCloud = {
-      async saveSharedState(sharedData) {
-        await set(ref(db, "hunter_hub_shared"), sharedData);
-      },
-      async loadInitialSharedState(fallbackData) {
-        const snap = await get(ref(db, "hunter_hub_shared"));
-        if (snap.exists() && snap.val()) {
-          return snap.val();
-        }
-        await set(ref(db, "hunter_hub_shared"), fallbackData);
-        return fallbackData;
-      },
-      subscribeSharedState(onRemoteChange) {
-        onValue(ref(db, "hunter_hub_shared"), (snap) => {
-          if (snap.exists() && snap.val()) {
-            onRemoteChange(snap.val());
-          }
-        }, (err) => {
-          console.warn("Firebase RTDB read warning:", err);
-        });
+    const OWNER_PIN = "Hunterbrotru";
+    const ONE_HOUR_MS = 60 * 60 * 1000;
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+    let isSessionOwner = false;
+    let currentUser = null;
+    let siteConfig = {
+      brandName: "HUNTER HUB",
+      guildName: "FF HUNTER GUILD",
+      guildUid: "3045891201",
+      social: {
+        facebook: "",
+        youtube: "",
+        instagram: "",
+        whatsapp: ""
       }
     };
 
-    if (typeof window.__onFirebaseReady === "function") {
-      window.__onFirebaseReady();
+    let lastGuildEntries = {};
+    let lastTournaments = {};
+    let lastChatMessages = {};
+    let lastTokenRules = {};
+    let lastAnnouncements = {};
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
-  } catch (err) {
-    console.warn("Firebase offline/fallback mode:", err);
-  }
-</script>
 
-<script>
-const defaultSharedState = {
-  brandName: 'FF HUNTER',
-  freeEntryCost: 200,
-  tournJoinReward: 5,
-  guildJoinReward: 10,
-  ytSubReward: 15,
-  guildUid: '3048291054',
-  guildRules: [
-    'Daily guild glory aur tournament practice mein active rehna zaroori hai.',
-    'Mic on karke team coordination aur callouts dena hoga.',
-    'No hacks, no toxic behavior — fair Indian gaming spirit.',
-    '1v2 Guild Test pass karne par permanent squad slot milega.'
-  ],
-  guildApplications: [],
-  winners: [
-    { rank: 1, name: 'HUNTER_PRO', prize: '₹300 + Booyah Pass' },
-    { rank: 2, name: 'SHADOW_OP', prize: '₹150' },
-    { rank: 3, name: 'DESI_SNIPER', prize: '₹50' }
-  ],
-  tournaments: [
-    { id: 't1', title: 'Tiranga Special Solo Clash', game: 'Free Fire', date: 'Sunday · 7:00 PM IST', prize: '₹500 Prize Pool', status: 'upcoming', freeCost: null, joinReward: null },
-    { id: 't2', title: 'BGMI Squad Showdown #1', game: 'PUBG / BGMI', date: 'Wednesday · 8:30 PM IST', prize: '₹400 Prize Pool', status: 'upcoming', freeCost: null, joinReward: null },
-    { id: 't0', title: 'FF Hunter Opening Cup', game: 'Free Fire', date: 'Completed', prize: '₹500 Distributed', status: 'completed', freeCost: null, joinReward: null }
-  ],
-  posts: [
-    {
-      id: 'p1',
-      type: 'Aaj Ka Challenge',
-      caption: 'Aaj ka Challenge: BR Ranked Solo mein sirf SMG gun se 3 kills karke dikhao! Jo complete karega usko next custom room mein priority milegi.',
-      image: '',
-      time: 'Today · FF HUNTER'
-    },
-    {
-      id: 'p2',
-      type: 'Aaj Ka Update',
-      caption: 'Naya Tiranga gaming update live ho gaya hai! Apni Google ID aur Game UID save karein aur har tournament join par Tokens kamayein.',
-      image: '',
-      time: 'Pinned · FF HUNTER'
+    function applyOwnerUI() {
+      $("owner-badge").classList.toggle("hidden", !isSessionOwner);
+      $("owner-pin-form").classList.toggle("hidden", isSessionOwner);
+      $("owner-active-controls").classList.toggle("hidden", !isSessionOwner);
+
+      $("owner-guild-meta-box").classList.toggle("hidden", !isSessionOwner);
+      $("owner-tournament-box").classList.toggle("hidden", !isSessionOwner);
+      $("owner-token-box").classList.toggle("hidden", !isSessionOwner);
+      $("owner-announce-box").classList.toggle("hidden", !isSessionOwner);
+      $("owner-links-edit-box").classList.toggle("hidden", !isSessionOwner);
+
+      if (isSessionOwner) {
+        $("edit-guild-name").value = siteConfig.guildName || "";
+        $("edit-guild-uid").value = siteConfig.guildUid || "";
+        $("inp-fb").value = siteConfig.social?.facebook || "";
+        $("inp-yt").value = siteConfig.social?.youtube || "";
+        $("inp-ig").value = siteConfig.social?.instagram || "";
+        $("inp-wa").value = siteConfig.social?.whatsapp || "";
+      }
+
+      renderGuildEntries(lastGuildEntries);
+      renderTournaments(lastTournaments);
+      renderChatMessages(lastChatMessages);
+      renderTokenRules(lastTokenRules);
+      renderAnnouncements(lastAnnouncements);
     }
-  ],
-  creatorLinks: [
-    { id: 'c1', platform: 'YouTube', url: 'https://www.youtube.com' },
-    { id: 'c2', platform: 'Instagram', url: 'https://www.instagram.com' }
-  ]
-};
 
-let state = {
-  isOwner: false,
-  ownerPin: '1234',
-  user: null,
-  tokens: 0,
-  ytClaimed: false,
-  joinedTournaments: [],
-  tokenHistory: [],
-  ...JSON.parse(JSON.stringify(defaultSharedState))
-};
-
-function sanitizeArray(val, fallback) {
-  if (Array.isArray(val)) return val;
-  if (val && typeof val === 'object') return Object.values(val);
-  return JSON.parse(JSON.stringify(fallback));
-}
-
-function applyRemoteShared(remote) {
-  if (!remote || typeof remote !== 'object') return;
-  if (remote.brandName) state.brandName = remote.brandName;
-  if (remote.freeEntryCost !== undefined) state.freeEntryCost = remote.freeEntryCost;
-  if (remote.tournJoinReward !== undefined) state.tournJoinReward = remote.tournJoinReward;
-  if (remote.guildJoinReward !== undefined) state.guildJoinReward = remote.guildJoinReward;
-  if (remote.ytSubReward !== undefined) state.ytSubReward = remote.ytSubReward;
-  if (remote.guildUid) state.guildUid = remote.guildUid;
-  state.guildRules = sanitizeArray(remote.guildRules, defaultSharedState.guildRules);
-  state.guildApplications = sanitizeArray(remote.guildApplications, []);
-  state.winners = sanitizeArray(remote.winners, defaultSharedState.winners);
-  state.tournaments = sanitizeArray(remote.tournaments, defaultSharedState.tournaments);
-  state.posts = sanitizeArray(remote.posts, defaultSharedState.posts);
-  state.creatorLinks = sanitizeArray(remote.creatorLinks, defaultSharedState.creatorLinks);
-  renderAll();
-}
-
-function getSharedPayload() {
-  return {
-    brandName: state.brandName,
-    freeEntryCost: state.freeEntryCost,
-    tournJoinReward: state.tournJoinReward,
-    guildJoinReward: state.guildJoinReward,
-    ytSubReward: state.ytSubReward,
-    guildUid: state.guildUid,
-    guildRules: state.guildRules,
-    guildApplications: state.guildApplications,
-    winners: state.winners,
-    tournaments: state.tournaments,
-    posts: state.posts,
-    creatorLinks: state.creatorLinks
-  };
-}
-
-async function syncToCloud() {
-  if (window.__ffCloud && typeof window.__ffCloud.saveSharedState === 'function') {
-    try {
-      await window.__ffCloud.saveSharedState(getSharedPayload());
-    } catch (e) {
-      console.warn("Firebase RTDB write warning:", e);
-    }
-  }
-}
-
-window.__onFirebaseReady = async function() {
-  if (!window.__ffCloud) return;
-  try {
-    const initial = await window.__ffCloud.loadInitialSharedState(getSharedPayload());
-    applyRemoteShared(initial);
-    window.__ffCloud.subscribeSharedState((remote) => {
-      applyRemoteShared(remote);
+    // Login & Logout
+    $("google-login-btn").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        alert("लॉगिन में समस्या आई: " + err.message);
+      }
     });
-  } catch (e) {
-    console.warn("Firebase RTDB init warning:", e);
-  }
-};
 
-function esc(s) {
-  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-function switchView(viewName) {
-  document.querySelectorAll('.view-page').forEach(el => el.classList.remove('active'));
-  const target = document.getElementById('view-' + viewName);
-  if (target) target.classList.add('active');
-
-  document.querySelectorAll('.nav-pill').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.nav === viewName);
-  });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function switchTournTab(tab, btn) {
-  document.querySelectorAll('#view-tournaments .sub-tab').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  ['upcoming', 'completed', 'manage'].forEach(id => {
-    const el = document.getElementById('tourn-tab-' + id);
-    if (el) el.style.display = (id === tab) ? 'block' : 'none';
-  });
-}
-
-function openModal(id) {
-  const el = document.getElementById(id);
-  if (el) el.classList.add('open');
-}
-function closeModal(id) {
-  const el = document.getElementById(id);
-  if (el) el.classList.remove('open');
-}
-
-function openLoginModal() {
-  if (state.user) {
-    document.getElementById('userEmail').value = state.user.email || '';
-    document.getElementById('userGame').value = state.user.game || 'Free Fire';
-    document.getElementById('userGameName').value = state.user.name || '';
-    document.getElementById('userGameUid').value = state.user.uid || '';
-  }
-  openModal('loginModal');
-}
-
-function openOwnerModal() {
-  document.getElementById('ownerLockedView').style.display = state.isOwner ? 'none' : 'block';
-  document.getElementById('ownerUnlockedView').style.display = state.isOwner ? 'block' : 'none';
-  openModal('ownerModal');
-}
-
-function unlockOwner() {
-  const pin = document.getElementById('ownerPinInput').value.trim();
-  if (pin === String(state.ownerPin || '1234')) {
-    state.isOwner = true;
-    document.getElementById('ownerPinInput').value = '';
-    renderAll();
-    closeModal('ownerModal');
-    alert('Owner Mode Unlocked!');
-  } else {
-    alert('Galat Owner PIN!');
-  }
-}
-
-function lockOwner() {
-  state.isOwner = false;
-  renderAll();
-  closeModal('ownerModal');
-}
-
-function openOwnerSettings() {
-  if (!state.isOwner) return;
-  document.getElementById('setFreeEntryCost').value = state.freeEntryCost;
-  document.getElementById('setTournJoinReward').value = state.tournJoinReward;
-  document.getElementById('setGuildJoinReward').value = state.guildJoinReward;
-  document.getElementById('setYtSubReward').value = state.ytSubReward;
-  document.getElementById('setOwnerPin').value = state.ownerPin;
-  document.getElementById('setBrandName').value = state.brandName;
-  openModal('ownerSettingsModal');
-}
-
-async function saveOwnerSettings() {
-  const freeCost = parseInt(document.getElementById('setFreeEntryCost').value, 10);
-  const joinRew = parseInt(document.getElementById('setTournJoinReward').value, 10);
-  const guildRew = parseInt(document.getElementById('setGuildJoinReward').value, 10);
-  const ytRew = parseInt(document.getElementById('setYtSubReward').value, 10);
-  const newPin = document.getElementById('setOwnerPin').value.trim();
-  const newBrand = document.getElementById('setBrandName').value.trim();
-
-  if (!isNaN(freeCost) && freeCost > 0) state.freeEntryCost = freeCost;
-  if (!isNaN(joinRew) && joinRew >= 0) state.tournJoinReward = joinRew;
-  if (!isNaN(guildRew) && guildRew >= 0) state.guildJoinReward = guildRew;
-  if (!isNaN(ytRew) && ytRew >= 0) state.ytSubReward = ytRew;
-  if (newPin) state.ownerPin = newPin;
-  if (newBrand) state.brandName = newBrand;
-
-  renderAll();
-  closeModal('ownerSettingsModal');
-  await syncToCloud();
-  alert('Owner Settings cloud par save ho gayi!');
-}
-
-document.getElementById('playerAuthForm').addEventListener('submit', e => {
-  e.preventDefault();
-  state.user = {
-    email: document.getElementById('userEmail').value.trim(),
-    game: document.getElementById('userGame').value,
-    name: document.getElementById('userGameName').value.trim(),
-    uid: document.getElementById('userGameUid').value.trim()
-  };
-  renderAll();
-  closeModal('loginModal');
-});
-
-function awardTokens(amount, reason) {
-  if (amount <= 0) return;
-  state.tokens += amount;
-  state.tokenHistory.unshift({
-    reason,
-    amount: '+' + amount,
-    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-  });
-  renderAll();
-}
-
-function claimYoutubeSub() {
-  if (!state.user) { openLoginModal(); return; }
-  if (state.ytClaimed) { alert('YouTube subscribe reward pehle hi claim ho chuka hai!'); return; }
-  state.ytClaimed = true;
-  const rew = Number(state.ytSubReward) || 15;
-  awardTokens(rew, 'YouTube Channel Subscribe Reward');
-  alert('+' + rew + ' Tokens aapke wallet mein add ho gaye!');
-}
-
-function joinTournament(id, useFreeEntry) {
-  if (!state.user) {
-    alert('Pehle Google Login karke apni Game UID save karein!');
-    openLoginModal();
-    return;
-  }
-  if (state.joinedTournaments.includes(id)) {
-    alert('Aap yeh tournament pehle hi join kar chuke hain!');
-    return;
-  }
-  const t = state.tournaments.find(x => x.id === id);
-  const requiredTokens = (t && t.freeCost) ? Number(t.freeCost) : Number(state.freeEntryCost);
-  const rewardTokens = (t && t.joinReward !== null && t.joinReward !== undefined) ? Number(t.joinReward) : Number(state.tournJoinReward);
-
-  if (useFreeEntry) {
-    if (state.tokens < requiredTokens) {
-      alert('Free Entry ke liye ' + requiredTokens + ' Tokens zaroori hain.');
-      return;
-    }
-    state.tokens -= requiredTokens;
-    state.tokenHistory.unshift({
-      reason: 'Used ' + requiredTokens + ' Tokens for Free Entry (' + (t ? t.title : 'Tournament') + ')',
-      amount: '-' + requiredTokens,
-      time: 'Just now'
+    $("logout-btn").addEventListener("click", async () => {
+      isSessionOwner = false;
+      applyOwnerUI();
+      await signOut(auth);
     });
-  }
-  state.joinedTournaments.push(id);
-  awardTokens(rewardTokens, 'Joined Tournament (' + state.user.game + ' UID: ' + state.user.uid + ')');
-  alert('Tournament Joined!');
-}
 
-async function addTournament() {
-  const title = document.getElementById('newTTitle').value.trim();
-  const game = document.getElementById('newTGame').value;
-  const date = document.getElementById('newTDate').value.trim();
-  const prize = document.getElementById('newTPrize').value.trim();
-  const customFree = parseInt(document.getElementById('newTFreeCost').value, 10);
-  const customRew = parseInt(document.getElementById('newTJoinReward').value, 10);
-
-  if (!title || !date || !prize) { alert('Title, Date aur Prize Pool zaroor bharein.'); return; }
-  state.tournaments.unshift({
-    id: 't_' + Date.now(),
-    title,
-    game,
-    date,
-    prize,
-    status: 'upcoming',
-    freeCost: (!isNaN(customFree) && customFree > 0) ? customFree : null,
-    joinReward: (!isNaN(customRew) && customRew >= 0) ? customRew : null
-  });
-  document.getElementById('newTTitle').value = '';
-  document.getElementById('newTDate').value = '';
-  document.getElementById('newTPrize').value = '';
-  document.getElementById('newTFreeCost').value = '';
-  document.getElementById('newTJoinReward').value = '';
-  renderAll();
-  await syncToCloud();
-  alert('Naya Tournament sabke liye live publish ho gaya!');
-}
-
-async function markTournamentCompleted(id) {
-  const t = state.tournaments.find(x => x.id === id);
-  if (t) {
-    t.status = 'completed';
-    renderAll();
-    await syncToCloud();
-  }
-}
-
-async function deleteTournament(id) {
-  state.tournaments = state.tournaments.filter(x => x.id !== id);
-  renderAll();
-  await syncToCloud();
-}
-
-function openWinnersEditor() {
-  document.getElementById('w1Name').value = state.winners[0]?.name || '';
-  document.getElementById('w1Prize').value = state.winners[0]?.prize || '';
-  document.getElementById('w2Name').value = state.winners[1]?.name || '';
-  document.getElementById('w2Prize').value = state.winners[1]?.prize || '';
-  document.getElementById('w3Name').value = state.winners[2]?.name || '';
-  document.getElementById('w3Prize').value = state.winners[2]?.prize || '';
-  openModal('winnersModal');
-}
-
-async function saveWinners() {
-  state.winners = [
-    { rank: 1, name: document.getElementById('w1Name').value.trim() || 'TBD', prize: document.getElementById('w1Prize').value.trim() || '₹0' },
-    { rank: 2, name: document.getElementById('w2Name').value.trim() || 'TBD', prize: document.getElementById('w2Prize').value.trim() || '₹0' },
-    { rank: 3, name: document.getElementById('w3Name').value.trim() || 'TBD', prize: document.getElementById('w3Prize').value.trim() || '₹0' }
-  ];
-  renderAll();
-  closeModal('winnersModal');
-  await syncToCloud();
-}
-
-function copyGuildUid() {
-  navigator.clipboard?.writeText(state.guildUid);
-  alert('Owner Guild UID Copied: ' + state.guildUid);
-}
-
-async function updateGuildUid() {
-  const val = document.getElementById('editGuildUidInput').value.trim();
-  if (!val) return;
-  state.guildUid = val;
-  document.getElementById('editGuildUidInput').value = '';
-  renderAll();
-  await syncToCloud();
-  alert('Guild UID sabke liye update ho gaya!');
-}
-
-function toggleRulesEditor() {
-  const box = document.getElementById('guildRulesEditorBox');
-  if (box.style.display === 'none') {
-    document.getElementById('guildRulesTextarea').value = state.guildRules.join('\n');
-    box.style.display = 'block';
-  } else {
-    box.style.display = 'none';
-  }
-}
-
-async function saveGuildRules() {
-  const lines = document.getElementById('guildRulesTextarea').value
-    .split('\n')
-    .map(x => x.trim())
-    .filter(Boolean);
-  if (lines.length) {
-    state.guildRules = lines;
-    renderAll();
-    await syncToCloud();
-  }
-  document.getElementById('guildRulesEditorBox').style.display = 'none';
-}
-
-document.getElementById('guildApplyForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const appItem = {
-    game: document.getElementById('guildGame').value,
-    name: document.getElementById('guildPlayerName').value.trim(),
-    uid: document.getElementById('guildPlayerUid').value.trim(),
-    contact: document.getElementById('guildContact').value.trim(),
-    note: document.getElementById('guildNote').value.trim()
-  };
-  state.guildApplications.unshift(appItem);
-  const rew = Number(state.guildJoinReward) || 10;
-  awardTokens(rew, 'Applied for 1v2 Guild Test');
-  e.target.reset();
-  prefillUserForms();
-  renderAll();
-  await syncToCloud();
-  alert('1v2 Guild Test ke liye aapki details submit ho gayi!');
-});
-
-async function publishOwnerPost() {
-  const type = document.getElementById('postType').value;
-  const caption = document.getElementById('postCaption').value.trim();
-  const fileInput = document.getElementById('postImageFile');
-  if (!caption && !fileInput.files.length) {
-    alert('Caption likhein ya photo select karein.');
-    return;
-  }
-  const finishPost = async (imgData) => {
-    state.posts.unshift({
-      id: 'p_' + Date.now(),
-      type,
-      caption,
-      image: imgData || '',
-      time: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' · ' + state.brandName
+    // Menu & One-Time Session Owner PIN
+    $("menu-toggle-btn").addEventListener("click", () => {
+      $("menu-drawer").classList.toggle("hidden");
+      $("pin-feedback").innerHTML = "";
     });
-    document.getElementById('postCaption').value = '';
-    fileInput.value = '';
-    renderAll();
-    await syncToCloud();
-  };
-  if (fileInput.files && fileInput.files[0]) {
-    const reader = new FileReader();
-    reader.onload = () => finishPost(reader.result);
-    reader.readAsDataURL(fileInput.files[0]);
-  } else {
-    await finishPost('');
-  }
-}
 
-async function deletePost(id) {
-  state.posts = state.posts.filter(p => p.id !== id);
-  renderAll();
-  await syncToCloud();
-}
+    $("owner-pin-submit").addEventListener("click", () => {
+      const entered = $("owner-pin-input").value.trim();
+      if (entered === OWNER_PIN) {
+        isSessionOwner = true;
+        $("owner-pin-input").value = "";
+        $("pin-feedback").innerHTML = `<div class="ok-text">सही पिन! आप इस सेशन के लिए Owner बन गए हैं।</div>`;
+        applyOwnerUI();
+      } else {
+        isSessionOwner = false;
+        $("pin-feedback").innerHTML = `<div class="err-text">पिन इनकरेक्ट</div>`;
+        applyOwnerUI();
+      }
+    });
 
-function getPlatformMeta(platformName) {
-  const p = (platformName || '').toLowerCase();
-  if (p.includes('youtube') || p.includes('yt')) return { icon: '▶', color: '#ef4444' };
-  if (p.includes('insta')) return { icon: '📸', color: '#ec4899' };
-  if (p.includes('facebook') || p.includes('fb')) return { icon: '📘', color: '#3b82f6' };
-  if (p.includes('discord')) return { icon: '🎧', color: '#6366f1' };
-  if (p.includes('whatsapp')) return { icon: '💬', color: '#22c55e' };
-  if (p.includes('telegram')) return { icon: '✈️', color: '#38bdf8' };
-  if (p.includes('x') || p.includes('twitter')) return { icon: '𝕏', color: '#e2e8f0' };
-  return { icon: '🔗', color: '#ff9933' };
-}
+    $("owner-exit-btn").addEventListener("click", () => {
+      isSessionOwner = false;
+      $("pin-feedback").innerHTML = `<div class="ok-text">Owner Mode बंद कर दिया गया।</div>`;
+      applyOwnerUI();
+    });
 
-async function addCreatorLink() {
-  if (!state.isOwner) return;
-  const url = document.getElementById('creatorUrlInput').value.trim();
-  const platform = document.getElementById('creatorPlatformInput').value.trim();
-  if (!url || !platform) {
-    alert('Link aur Platform ka naam dono likhein.');
-    return;
-  }
-  const finalUrl = /^https?:\/\//i.test(url) ? url : 'https://' + url;
-  state.creatorLinks.push({ id: 'c_' + Date.now(), platform, url: finalUrl });
-  document.getElementById('creatorUrlInput').value = '';
-  document.getElementById('creatorPlatformInput').value = '';
-  renderAll();
-  await syncToCloud();
-}
-
-async function deleteCreatorLink(id) {
-  if (!state.isOwner) return;
-  state.creatorLinks = state.creatorLinks.filter(c => c.id !== id);
-  renderAll();
-  await syncToCloud();
-}
-
-function prefillUserForms() {
-  if (!state.user) return;
-  const gGame = document.getElementById('guildGame');
-  const gName = document.getElementById('guildPlayerName');
-  const gUid = document.getElementById('guildPlayerUid');
-  if (gGame) gGame.value = state.user.game;
-  if (gName && !gName.value) gName.value = state.user.name;
-  if (gUid && !gUid.value) gUid.value = state.user.uid;
-}
-
-function renderAll() {
-  const freeGoal = Number(state.freeEntryCost) || 200;
-  const joinRew = Number(state.tournJoinReward) || 5;
-  const guildRew = Number(state.guildJoinReward) || 10;
-  const ytRew = Number(state.ytSubReward) || 15;
-
-  document.getElementById('hdrBrandName').textContent = state.brandName;
-  document.getElementById('heroBrandTitle').textContent = state.brandName;
-  document.getElementById('arenaCardTitle').textContent = state.brandName + ' ARENA';
-  document.getElementById('footerBrand').textContent = state.brandName;
-
-  document.querySelectorAll('.owner-only').forEach(el => {
-    el.style.display = state.isOwner ? '' : 'none';
-  });
-  document.getElementById('ownerModeBtn').textContent = state.isOwner ? '🔓 Owner ON' : 'Owner Lock';
-
-  const authBtn = document.getElementById('authBtn');
-  const heroProfileBtn = document.getElementById('heroProfileBtn');
-  const hubSummary = document.getElementById('hubProfileSummary');
-  if (state.user) {
-    authBtn.textContent = state.user.name + ' (' + state.user.game + ')';
-    heroProfileBtn.textContent = '✅ ' + state.user.name + ' · UID: ' + state.user.uid;
-    hubSummary.textContent = state.user.email + ' · ' + state.user.game + ' UID: ' + state.user.uid;
-  } else {
-    authBtn.textContent = 'Google Login';
-    heroProfileBtn.textContent = '👤 Setup Player UID';
-    hubSummary.textContent = 'Google Login karein aur Free Fire ya PUBG/BGMI UID ek baar save karein.';
-  }
-  prefillUserForms();
-
-  document.getElementById('hdrTokens').textContent = state.tokens;
-  document.getElementById('statTokens').textContent = state.tokens;
-  document.getElementById('statJoinReward').textContent = '+' + joinRew + ' 🪙';
-  document.getElementById('statFreeGoal').textContent = freeGoal + ' 🪙';
-  document.getElementById('walletTokens').textContent = state.tokens;
-
-  document.getElementById('hubTournDesc').textContent =
-    'Upcoming & Completed matches, Top 3 Winners, Prize Pool aur +' + joinRew + ' Tokens per entry.';
-  document.getElementById('hubTokenDesc').textContent =
-    'Apna token balance dekhein. ' + freeGoal + ' tokens poore hone par 1 Tournament Free Join karein.';
-  document.getElementById('tournTokenBanner').innerHTML =
-    '🪙 <b>Token Rule:</b> Har tournament join karne par aapko <b>+' + joinRew + ' Tokens</b> milenge. Agar aapke <b>' + freeGoal + ' Tokens</b> poore ho gaye hain, to aap <b>FREE Entry</b> claim kar sakte hain!';
-  document.getElementById('guildSubmitBtn').textContent =
-    'Submit for 1v2 Guild Test (+' + guildRew + ' Tokens)';
-  document.getElementById('creatorSubBanner').innerHTML =
-    '📺 Sirf <b>' + esc(state.brandName) + ' (Owner)</b> ke official channels! YouTube channel subscribe claim karne par aapko <b>+' + ytRew + ' Tokens</b> milenge.';
-  document.getElementById('walletRuleDescription').innerHTML =
-    '<b>' + freeGoal + ' Tokens = 1 Free Tournament Entry!</b><br>Jab aapke ' + freeGoal + ' tokens poore ho jayein, to aap kisi bhi upcoming tournament mein <b>Free Entry</b> le sakte hain.';
-  document.getElementById('claimYtBtn').textContent = '▶ Claim YouTube Subscribe (+' + ytRew + ' 🪙)';
-  document.getElementById('walletJoinTournBtn').textContent = '🏆 Join Tournament (+' + joinRew + ' 🪙)';
-
-  const badgeEl = document.getElementById('eligibilityBadge');
-  if (state.tokens >= freeGoal) {
-    badgeEl.innerHTML = '<span class="tag green">✅ FREE TOURNAMENT ELIGIBLE</span>';
-  } else {
-    badgeEl.innerHTML = '<span class="tag saffron">' + (freeGoal - state.tokens) + ' Tokens needed for Free Entry</span>';
-  }
-
-  const histEl = document.getElementById('tokenHistoryList');
-  histEl.innerHTML = state.tokenHistory.length
-    ? state.tokenHistory.map(h => `<div class="list-item"><div><b>${esc(h.reason)}</b><small>${esc(h.time)}</small></div><span class="tag gold">${esc(h.amount)} 🪙</span></div>`).join('')
-    : '<div class="sub">Abhi tak koi token activity nahi hai.</div>';
-
-  const medals = ['🥇', '🥈', '🥉'];
-  document.getElementById('winnersContainer').innerHTML = state.winners.map((w, i) => `
-    <div class="winner-card rank-${w.rank}">
-      <div class="winner-medal">${medals[i] || '🏆'}</div>
-      <div class="tag ${i === 0 ? 'gold' : ''}">#${w.rank} WINNER</div>
-      <h4 style="margin:8px 0 2px">${esc(w.name)}</h4>
-      <div class="winner-prize">${esc(w.prize)}</div>
-    </div>
-  `).join('');
-
-  const upList = state.tournaments.filter(t => t.status === 'upcoming');
-  const compList = state.tournaments.filter(t => t.status === 'completed');
-
-  document.getElementById('upcomingTournList').innerHTML = upList.length ? upList.map(t => {
-    const joined = state.joinedTournaments.includes(t.id);
-    const tFreeCost = t.freeCost ? Number(t.freeCost) : freeGoal;
-    const tJoinRew = (t.joinReward !== null && t.joinReward !== undefined) ? Number(t.joinReward) : joinRew;
-    const canFree = state.tokens >= tFreeCost && !joined;
-    return `
-      <div class="list-item">
-        <div>
-          <span class="tag saffron">${esc(t.game)}</span>
-          <b style="margin-left:6px">${esc(t.title)}</b>
-          <small>${esc(t.date)} · Prize Pool: <b style="color:#4ade80">${esc(t.prize)}</b> · Free Entry: <b>${tFreeCost} 🪙</b></small>
-        </div>
-        <div class="row">
-          ${joined
-            ? `<span class="tag green">✅ Joined (+${tJoinRew} 🪙)</span>`
-            : `<button class="btn sm" onclick="joinTournament('${t.id}', false)">Join (+${tJoinRew} 🪙)</button>`}
-          ${canFree ? `<button class="btn sm tiranga" onclick="joinTournament('${t.id}', true)">🎟️ Free Join (${tFreeCost} 🪙)</button>` : ''}
-          ${state.isOwner ? `<button class="btn sm ghost" onclick="markTournamentCompleted('${t.id}')">Mark Completed</button>` : ''}
-          ${state.isOwner ? `<button class="btn sm ghost" onclick="deleteTournament('${t.id}')">🗑️</button>` : ''}
-        </div>
-      </div>
-    `;
-  }).join('') : '<div class="notice">Abhi koi upcoming tournament nahi hai.</div>';
-
-  document.getElementById('completedTournList').innerHTML = compList.length ? compList.map(t => `
-    <div class="list-item">
-      <div>
-        <span class="tag">${esc(t.game)}</span>
-        <b style="margin-left:6px">${esc(t.title)}</b>
-        <small>${esc(t.date)} · ${esc(t.prize)}</small>
-      </div>
-      <div class="row">
-        <span class="tag">COMPLETED</span>
-        ${state.isOwner ? `<button class="btn sm ghost" onclick="deleteTournament('${t.id}')">🗑️</button>` : ''}
-      </div>
-    </div>
-  `).join('') : '<div class="notice">Abhi koi completed tournament record nahi hai.</div>';
-
-  document.getElementById('guildUidText').textContent = state.guildUid;
-  document.getElementById('guildRulesList').innerHTML = state.guildRules.map(r => `<li>${esc(r)}</li>`).join('');
-
-  const appsBox = document.getElementById('guildApplicationsBox');
-  if (state.guildApplications.length) {
-    appsBox.innerHTML = '<h4 style="margin:0 0 8px">Recent 1v2 Test Requests</h4><div class="list">' +
-      state.guildApplications.map(a => `
-        <div class="list-item">
-          <div>
-            <b>${esc(a.name)}</b> <span class="tag saffron">${esc(a.game)}</span>
-            <small>Player UID: ${esc(a.uid)} · Contact: ${esc(a.contact)}</small>
-            <small>Note: ${esc(a.note)}</small>
-          </div>
-          <span class="tag gold">1v2 TEST PENDING</span>
-        </div>
-      `).join('') + '</div>';
-  } else {
-    appsBox.innerHTML = '';
-  }
-
-  document.getElementById('ownerPostsFeed').innerHTML = state.posts.map(p => `
-    <div class="insta-card">
-      <div class="insta-head">
-        <div class="insta-author">
-          <div class="insta-avatar">FF</div>
-          <div>
-            <div>${esc(state.brandName)} <span style="color:#38bdf8">✔</span></div>
-            <small style="color:var(--muted);font-weight:500">${esc(p.time)}</small>
-          </div>
-        </div>
-        <div class="row">
-          <span class="tag saffron">${esc(p.type)}</span>
-          ${state.isOwner ? `<button class="btn sm ghost" onclick="deletePost('${p.id}')">🗑️</button>` : ''}
-        </div>
-      </div>
-      ${p.image ? `<img class="insta-img" src="${p.image}" alt="Owner Post">` : ''}
-      <div class="insta-body">
-        <p>${esc(p.caption)}</p>
-      </div>
-    </div>
-  `).join('');
-
-  document.getElementById('creatorLinksContainer').innerHTML = state.creatorLinks.map(c => {
-    const meta = getPlatformMeta(c.platform);
-    return `
-      <div class="creator-card">
-        <div class="creator-left">
-          <div class="plat-icon" style="color:${meta.color};border:1px solid ${meta.color}55">${meta.icon}</div>
-          <div>
-            <b>${esc(c.platform)}</b>
-            <small style="display:block;color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.url)}</small>
-          </div>
-        </div>
-        <div class="row">
-          <a class="btn sm" href="${esc(c.url)}" target="_blank" rel="noopener">Open</a>
-          ${state.isOwner ? `<button class="btn sm ghost" onclick="deleteCreatorLink('${c.id}')">×</button>` : ''}
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-renderAll();
-</script>
-  <!-- FF HUNTER - FULL OWNER CONTROL PANEL (HINGLISH) -->
-<div id="hunterFullControlBox" style="max-width:650px;margin:24px auto;padding:16px;border:1px solid #444;border-radius:10px;background:#141414;color:#fff;font-family:sans-serif;">
-  <h3 style="margin:0 0 10px;">Full Owner Control Panel</h3>
-
-  <div id="fcLockArea" style="display:flex;gap:8px;flex-wrap:wrap;">
-    <input id="fcPassInput" type="password" autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Owner PIN / Password daalein" style="padding:8px 10px;border-radius:6px;border:1px solid #666;background:#222;color:#fff;flex:1;">
-    <button id="fcUnlockBtn" type="button" style="padding:8px 14px;border:none;border-radius:6px;background:#e11d48;color:#fff;cursor:pointer;">Unlock</button>
-    <button id="fcLockBtn" type="button" style="display:none;padding:8px 14px;border:none;border-radius:6px;background:#374151;color:#fff;cursor:pointer;">Lock</button>
-  </div>
-
-  <div id="fcStatusMsg" style="margin-top:10px;font-size:13px;color:#cbd5e1;"></div>
-
-  <div id="fcPanelBody" style="display:none;margin-top:14px;">
-    <!-- 1. Live Score / Text / Number Update -->
-    <div style="padding:12px;border:1px solid #333;border-radius:8px;background:#1c1c1c;margin-bottom:14px;">
-      <h4 style="margin:0 0 8px;">Live Score / Text / Number Update</h4>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <input id="fcScoreInput" type="text" placeholder="Score / Status text (jaise: Hunter Bro Tru)" style="padding:8px 10px;border-radius:6px;border:1px solid #555;background:#111;color:#fff;">
-        <input id="fcNumberInput" type="text" placeholder="Number / Points / Value (optional)" style="padding:8px 10px;border-radius:6px;border:1px solid #555;background:#111;color:#fff;">
-        <button id="fcSaveUpdateBtn" type="button" style="padding:8px 14px;border:none;border-radius:6px;background:#16a34a;color:#fff;cursor:pointer;align-self:flex-start;">Update Save Karein</button>
-      </div>
-      <div id="fcLivePreview" style="margin-top:10px;padding:8px 10px;border-radius:6px;background:#111;border:1px dashed #444;font-size:13px;color:#fde68a;">
-        Abhi koi live update nahi hai.
-      </div>
-    </div>
-
-    <!-- 2. Guild Test List & Delete -->
-    <div style="padding:12px;border:1px solid #333;border-radius:8px;background:#1c1c1c;">
-      <h4 style="margin:0 0 8px;">Guild Test Entries (View & Delete)</h4>
-      <div id="fcGuildList"></div>
-    </div>
-  </div>
-</div>
-
-<script type="module">
-  import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-  const OWNER_PASS = "Hunterbrotru";
-
-  const passInput = document.getElementById("fcPassInput");
-  const unlockBtn = document.getElementById("fcUnlockBtn");
-  const lockBtn = document.getElementById("fcLockBtn");
-  const statusMsg = document.getElementById("fcStatusMsg");
-  const panelBody = document.getElementById("fcPanelBody");
-
-  const scoreInput = document.getElementById("fcScoreInput");
-  const numberInput = document.getElementById("fcNumberInput");
-  const saveUpdateBtn = document.getElementById("fcSaveUpdateBtn");
-  const livePreview = document.getElementById("fcLivePreview");
-  const guildListBox = document.getElementById("fcGuildList");
-
-  let isUnlocked = false;
-  let guildData = null;
-  let liveMetaData = null;
-  let db = null;
-
-  function renderLivePreview() {
-    if (!liveMetaData || (!liveMetaData.scoreText && !liveMetaData.numberValue)) {
-      livePreview.textContent = "Abhi koi live update set nahi hai.";
-      return;
-    }
-    const part1 = liveMetaData.scoreText || "";
-    const part2 = liveMetaData.numberValue ? ` | ${liveMetaData.numberValue}` : "";
-    livePreview.textContent = `Live: ${part1}${part2}`;
-  }
-
-  function renderGuildList() {
-    if (!isUnlocked) return;
-
-    if (!guildData) {
-      guildListBox.innerHTML = "<p style='color:#aaa;font-size:14px;margin:0;'>Abhi koi guild test entry nahi hai.</p>";
-      return;
-    }
-
-    const items = Object.entries(guildData);
-    guildListBox.innerHTML = items.map(([id, item]) => {
-      const name = item?.name || item?.playerName || item?.ign || "Player";
-      const uid = item?.uid || item?.ffId || item?.id || "-";
-      const extra = item?.level ? ` | Level: ${item.level}` : "";
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border:1px solid #333;border-radius:8px;background:#141414;">
-          <div style="font-size:14px;line-height:1.4;">
-            <strong>${name}</strong> <span style="color:#bbb;">(ID: ${uid}${extra})</span>
-          </div>
-          <button data-del="${id}" type="button" style="padding:6px 12px;border:none;border-radius:6px;background:#dc2626;color:#fff;cursor:pointer;">Delete</button>
-        </div>
-      `;
-    }).join("");
-
-    guildListBox.querySelectorAll("button[data-del]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        if (!db) {
-          statusMsg.style.color = "#f87171";
-          statusMsg.textContent = "Firebase database connected nahi hai.";
-          return;
-        }
-        const entryId = btn.getAttribute("data-del");
-        const ok = confirm("Kya aap is guild test form ko hamesha ke liye delete karna chahte hain?");
-        if (!ok) return;
-        try {
-          await remove(ref(db, `guildTests/${entryId}`));
-          statusMsg.style.color = "#4ade80";
-          statusMsg.textContent = "Entry delete ho gayi.";
-        } catch (err) {
-          statusMsg.style.color = "#f87171";
-          statusMsg.textContent = "Delete error: " + err.message;
-        }
+    // Navigation Sections
+    const sectionIds = ["guild", "tournaments", "chat", "tokens", "announcements", "owner-details"];
+    document.querySelectorAll(".nav-tile[data-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-section");
+        sectionIds.forEach((sec) => {
+          $("sec-" + sec).classList.toggle("hidden", sec !== target);
+        });
+        $("sec-" + target).scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-  }
 
-  function unlockPanel() {
-    const typed = String(passInput.value || "").trim();
-    if (typed === OWNER_PASS) {
-      isUnlocked = true;
-      passInput.style.display = "none";
-      unlockBtn.style.display = "none";
-      lockBtn.style.display = "inline-block";
-      panelBody.style.display = "block";
-      statusMsg.style.color = "#4ade80";
-      statusMsg.textContent = "Owner Panel unlocked.";
-      renderLivePreview();
-      renderGuildList();
-    } else {
-      panelBody.style.display = "none";
-      statusMsg.style.color = "#f87171";
-      statusMsg.textContent = "पिन इनकरेक्ट है। सही पिन डालकर Unlock करें।";
-    }
-  }
-
-  unlockBtn.addEventListener("click", unlockPanel);
-  passInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") unlockPanel();
-  });
-
-  lockBtn.addEventListener("click", () => {
-    isUnlocked = false;
-    passInput.value = "";
-    passInput.style.display = "inline-block";
-    unlockBtn.style.display = "inline-block";
-    lockBtn.style.display = "none";
-    panelBody.style.display = "none";
-    statusMsg.style.color = "#cbd5e1";
-    statusMsg.textContent = "Panel locked.";
-  });
-
-  saveUpdateBtn.addEventListener("click", async () => {
-    if (!db) {
-      statusMsg.style.color = "#f87171";
-      statusMsg.textContent = "Firebase database connected nahi hai.";
-      return;
-    }
-    const scoreText = scoreInput.value.trim();
-    const numberValue = numberInput.value.trim();
-    try {
-      await set(ref(db, "ownerUpdates/live"), {
-        scoreText,
-        numberValue,
-        updatedAt: Date.now()
+    document.querySelectorAll(".close-sec-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.closest("section").classList.add("hidden");
       });
-      statusMsg.style.color = "#4ade80";
-      statusMsg.textContent = "Live update save ho gaya.";
-    } catch (err) {
-      statusMsg.style.color = "#f87171";
-      statusMsg.textContent = "Update save karne mein dikkat aayi: " + err.message;
+    });
+
+    // Copy Guild UID
+    $("copy-guild-uid-btn").addEventListener("click", async () => {
+      const uidText = siteConfig.guildUid || "";
+      if (!uidText) return;
+      await navigator.clipboard?.writeText(uidText).catch(() => {});
+      alert("Guild UID कॉपी हो गया: " + uidText);
+    });
+
+    // Site Config Sync
+    onValue(ref(db, "siteConfig"), (snap) => {
+      if (snap.exists()) {
+        siteConfig = {
+          ...siteConfig,
+          ...snap.val(),
+          social: { ...siteConfig.social, ...(snap.val().social || {}) }
+        };
+      }
+      $("page-title").textContent = siteConfig.brandName || "HUNTER HUB";
+      $("login-brand-name").textContent = siteConfig.brandName || "HUNTER HUB";
+      $("header-brand-name").textContent = siteConfig.brandName || "HUNTER HUB";
+      $("display-guild-name").textContent = siteConfig.guildName || "गिल्ड हब";
+      $("display-guild-uid").textContent = siteConfig.guildUid || "---";
+      renderOwnerSocialLinks();
+      if (isSessionOwner) applyOwnerUI();
+    });
+
+    $("save-guild-meta-btn").addEventListener("click", async () => {
+      if (!isSessionOwner) return;
+      await update(ref(db, "siteConfig"), {
+        guildName: $("edit-guild-name").value.trim() || "FF HUNTER GUILD",
+        guildUid: $("edit-guild-uid").value.trim() || "---"
+      });
+      alert("गिल्ड डिटेल्स अपडेट हो गईं!");
+    });
+
+    // Guild Test Form
+    $("guild-test-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      await push(ref(db, "guildApplications"), {
+        mode: $("guild-mode").value,
+        role: $("guild-role").value,
+        ign: $("guild-ign").value.trim(),
+        uid: $("guild-uid").value.trim(),
+        status: "Pending",
+        userEmail: currentUser.email || "",
+        createdAt: Date.now()
+      });
+      $("guild-test-form").reset();
+      alert("आपका गिल्ड टेस्ट फॉर्म सबमिट हो गया है!");
+    });
+
+    onValue(ref(db, "guildApplications"), (snap) => {
+      lastGuildEntries = snap.exists() ? snap.val() : {};
+      renderGuildEntries(lastGuildEntries);
+    });
+
+    function renderGuildEntries(entriesObj) {
+      const box = $("guild-entries-list");
+      const keys = Object.keys(entriesObj || {});
+      if (!keys.length) {
+        box.innerHTML = `<p style="font-size:13px; color:var(--text-muted); margin-top:8px;">अभी कोई आवेदन नहीं है।</p>`;
+        return;
+      }
+      box.innerHTML = keys.map((key) => {
+        const item = entriesObj[key];
+        const statusClass = "st-" + (item.status || "Pending");
+        const ownerControls = isSessionOwner ? `
+          <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="btn btn-ghost" onclick="window.__setGuildStatus('${key}', 'Pending')">Pending</button>
+            <button class="btn btn-green" onclick="window.__setGuildStatus('${key}', 'Complete')">Complete</button>
+            <button class="btn btn-danger" onclick="window.__setGuildStatus('${key}', 'Reject')">Reject</button>
+            <button class="btn btn-danger" onclick="window.__deleteGuildEntry('${key}')">हटाएँ</button>
+          </div>
+        ` : "";
+
+        return `
+          <div class="list-item">
+            <div class="row-flex">
+              <div>
+                <strong>${escapeHtml(item.ign)}</strong> • <span style="color:#fdba74;">${escapeHtml(item.mode)}</span> • <span>${escapeHtml(item.role)}</span>
+                <div style="font-size:12px; color:var(--text-muted);">Game UID: ${escapeHtml(item.uid)}</div>
+              </div>
+              <span class="status-tag ${statusClass}">${escapeHtml(item.status)}</span>
+            </div>
+            <div style="margin-top:8px;">
+              <button class="btn btn-ghost" onclick="window.__copyText('${escapeHtml(item.uid)}')">UID कॉपी करें</button>
+            </div>
+            ${ownerControls}
+          </div>
+        `;
+      }).join("");
     }
-  });
 
-  try {
-    db = getDatabase();
+    window.__copyText = async (txt) => {
+      await navigator.clipboard?.writeText(txt).catch(() => {});
+      alert("कॉपी हो गया: " + txt);
+    };
 
-    onValue(
-      ref(db, "ownerUpdates/live"),
-      (snap) => {
-        liveMetaData = snap.val();
-        if (liveMetaData && !scoreInput.value && liveMetaData.scoreText) {
-          scoreInput.value = liveMetaData.scoreText;
-        }
-        if (liveMetaData && !numberInput.value && liveMetaData.numberValue) {
-          numberInput.value = liveMetaData.numberValue;
-        }
-        renderLivePreview();
-      },
-      (err) => {
-        statusMsg.style.color = "#f87171";
-        statusMsg.textContent = "Live update read error: " + err.message;
+    window.__setGuildStatus = async (key, nextStatus) => {
+      if (!isSessionOwner) return;
+      if (nextStatus === "Complete" || nextStatus === "Reject") {
+        await remove(ref(db, "guildApplications/" + key));
+      } else {
+        await update(ref(db, "guildApplications/" + key), { status: nextStatus });
       }
-    );
+    };
 
-    onValue(
-      ref(db, "guildTests"),
-      (snap) => {
-        guildData = snap.val();
-        renderGuildList();
-      },
-      (err) => {
-        statusMsg.style.color = "#f87171";
-        statusMsg.textContent = "Guild list read error: " + err.message;
+    window.__deleteGuildEntry = async (key) => {
+      if (!isSessionOwner) return;
+      await remove(ref(db, "guildApplications/" + key));
+    };
+
+    // Tournaments
+    $("add-tourney-btn").addEventListener("click", async () => {
+      if (!isSessionOwner) return;
+      const title = $("tourney-title").value.trim();
+      if (!title) return;
+      await push(ref(db, "tournaments"), {
+        title,
+        status: $("tourney-status").value,
+        info: $("tourney-info").value.trim(),
+        tokens: Number($("tourney-tokens").value || 0),
+        createdAt: Date.now()
+      });
+      $("tourney-title").value = "";
+      $("tourney-info").value = "";
+      $("tourney-tokens").value = "0";
+    });
+
+    onValue(ref(db, "tournaments"), (snap) => {
+      lastTournaments = snap.exists() ? snap.val() : {};
+      renderTournaments(lastTournaments);
+    });
+
+    function renderTournaments(obj) {
+      const box = $("tournaments-list");
+      const keys = Object.keys(obj || {});
+      if (!keys.length) {
+        box.innerHTML = `<p style="font-size:13px; color:var(--text-muted); margin-top:8px;">अभी कोई टूर्नामेंट लिस्ट नहीं है।</p>`;
+        return;
       }
-    );
-  } catch (err) {
-    statusMsg.style.color = "#f87171";
-    statusMsg.textContent = "Firebase init warning: " + err.message;
-  }
-</script>
+      box.innerHTML = keys.map((key) => {
+        const t = obj[key];
+        const ownerBtn = isSessionOwner ? `
+          <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" onclick="window.__cycleTourneyStatus('${key}', '${escapeHtml(t.status)}')">स्टेटस बदलें</button>
+            <button class="btn btn-danger" onclick="window.__deleteTourney('${key}')">हटाएँ</button>
+          </div>
+        ` : "";
+        return `
+          <div class="list-item">
+            <div class="row-flex">
+              <strong>${escapeHtml(t.title)}</strong>
+              <span class="status-tag st-${escapeHtml(t.status)}">${escapeHtml(t.status)}</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${escapeHtml(t.info || "")} ${t.tokens ? `• 🪙 ${Number(t.tokens)} Tokens` : ""}</div>
+            ${ownerBtn}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.__cycleTourneyStatus = async (key, curr) => {
+      if (!isSessionOwner) return;
+      const order = ["Upcoming", "Ongoing", "Pending"];
+      const next = order[(order.indexOf(curr) + 1) % order.length];
+      await update(ref(db, "tournaments/" + key), { status: next });
+    };
+
+    window.__deleteTourney = async (key) => {
+      if (!isSessionOwner) return;
+      await remove(ref(db, "tournaments/" + key));
+    };
+
+    // Community Chat (1-Hour Auto-Expire)
+    $("chat-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const text = $("chat-input").value.trim();
+      if (!text) return;
+      await push(ref(db, "communityChat"), {
+        sender: currentUser.displayName || currentUser.email || "Player",
+        text,
+        createdAt: Date.now()
+      });
+      $("chat-input").value = "";
+    });
+
+    onValue(ref(db, "communityChat"), (snap) => {
+      const raw = snap.exists() ? snap.val() : {};
+      const now = Date.now();
+      const active = {};
+      Object.keys(raw).forEach((k) => {
+        if (now - (raw[k].createdAt || 0) >= ONE_HOUR_MS) {
+          remove(ref(db, "communityChat/" + k)).catch(() => {});
+        } else {
+          active[k] = raw[k];
+        }
+      });
+      lastChatMessages = active;
+      renderChatMessages(lastChatMessages);
+    });
+
+    function renderChatMessages(obj) {
+      const box = $("chat-messages");
+      const keys = Object.keys(obj || {});
+      if (!keys.length) {
+        box.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">अभी कोई चैट मैसेज नहीं है।</p>`;
+        return;
+      }
+      box.innerHTML = keys.map((key) => {
+        const m = obj[key];
+        const delBtn = isSessionOwner
+          ? `<button class="btn btn-danger" style="padding:2px 8px; font-size:11px;" onclick="window.__deleteChat('${key}')">डिलीट</button>`
+          : "";
+        return `
+          <div class="list-item" style="margin-top:0;">
+            <div class="row-flex">
+              <strong style="font-size:13px; color:#fdba74;">${escapeHtml(m.sender)}</strong>
+              ${delBtn}
+            </div>
+            <div style="font-size:14px; margin-top:4px;">${escapeHtml(m.text)}</div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.__deleteChat = async (key) => {
+      if (!isSessionOwner) return;
+      await remove(ref(db, "communityChat/" + key));
+    };
+
+    // Token Rules & User Wallet
+    onValue(ref(db, "tokenRules"), (snap) => {
+      lastTokenRules = snap.exists() ? snap.val() : {};
+      renderTokenRules(lastTokenRules);
+    });
+
+    function renderTokenRules(obj) {
+      const listEl = $("token-rewards-list");
+      const previewEl = $("token-rules-preview");
+      const keys = Object.keys(obj || {});
+      if (!keys.length) {
+        listEl.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Owner द्वारा टोकन नियम यहाँ सेट किए जा सकते हैं।</p>`;
+        previewEl.textContent = "टोकन रिवॉर्ड नियम अभी सेट नहीं हैं।";
+        return;
+      }
+      previewEl.textContent = keys.map((k) => `${obj[k].action}: +${obj[k].tokens}`).join(" • ");
+      listEl.innerHTML = keys.map((k) => {
+        const r = obj[k];
+        const delBtn = isSessionOwner
+          ? `<button class="btn btn-danger" onclick="window.__deleteTokenRule('${k}')">हटाएँ</button>`
+          : "";
+        return `
+          <div class="list-item row-flex">
+            <div>
+              <strong>${escapeHtml(r.action)}</strong>
+              <div style="font-size:13px; color:#4ade80; font-weight:700;">+${Number(r.tokens || 0)} Tokens</div>
+            </div>
+            ${delBtn}
+          </div>
+        `;
+      }).join("");
+    }
+
+    $("save-token-rule-btn").addEventListener("click", async () => {
+      if (!isSessionOwner) return;
+      const action = $("token-rule-action").value.trim();
+      const tokens = Number($("token-rule-amount").value);
+      if (!action || Number.isNaN(tokens)) return;
+      await push(ref(db, "tokenRules"), { action, tokens });
+      $("token-rule-action").value = "";
+      $("token-rule-amount").value = "";
+    });
+
+    window.__deleteTokenRule = async (k) => {
+      if (!isSessionOwner) return;
+      await remove(ref(db, "tokenRules/" + k));
+    };
+
+    $("grant-token-btn").addEventListener("click", async () => {
+      if (!isSessionOwner) return;
+      const email = $("grant-user-email").value.trim().toLowerCase();
+      const delta = Number($("grant-token-delta").value);
+      if (!email || Number.isNaN(delta)) return;
+      const safeKey = email.replaceAll(".", "_");
+      const uRef = ref(db, "wallets/" + safeKey);
+      const snap = await get(uRef);
+      const currentBal = snap.exists() ? Number(snap.val().balance || 0) : 0;
+      await set(uRef, { email, balance: Math.max(0, currentBal + delta) });
+      $("grant-user-email").value = "";
+      $("grant-token-delta").value = "";
+      alert("यूज़र टोकन अपडेट हो गए!");
+    });
+
+    function subscribeUserWallet(email) {
+      if (!email) return;
+      const safeKey = email.toLowerCase().replaceAll(".", "_");
+      onValue(ref(db, "wallets/" + safeKey), (snap) => {
+        const bal = snap.exists() ? Number(snap.val().balance || 0) : 0;
+        $("token-balance").textContent = `${bal} Tokens`;
+      });
+    }
+
+    // Announcements (Photo Only, 1 or 2 Days Expiry)
+    $("post-announce-btn").addEventListener("click", async () => {
+      if (!isSessionOwner) return;
+      const file = $("announce-file").files?.[0];
+      if (!file || !file.type.startsWith("image/")) {
+        alert("कृपया केवल फ़ोटो (इमेज) फ़ाइल चुनें। वीडियो की अनुमति नहीं है।");
+        return;
+      }
+      const days = Number($("announce-days").value || 1);
+      const caption = $("announce-caption").value.trim();
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        await push(ref(db, "announcements"), {
+          imageData: reader.result,
+          caption,
+          expiresAt: Date.now() + days * ONE_DAY_MS,
+          days
+        });
+        $("announce-file").value = "";
+        $("announce-caption").value = "";
+        alert(`फ़ोटो अनाउंसमेंट ${days} दिन के लिए पोस्ट हो गई!`);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    onValue(ref(db, "announcements"), (snap) => {
+      const raw = snap.exists() ? snap.val() : {};
+      const now = Date.now();
+      const active = {};
+      Object.keys(raw).forEach((k) => {
+        if (now >= (raw[k].expiresAt || 0)) {
+          remove(ref(db, "announcements/" + k)).catch(() => {});
+        } else {
+          active[k] = raw[k];
+        }
+      });
+      lastAnnouncements = active;
+      renderAnnouncements(lastAnnouncements);
+    });
+
+    function renderAnnouncements(obj) {
+      const box = $("announcements-list");
+      const keys = Object.keys(obj || {});
+      if (!keys.length) {
+        box.innerHTML = `<p style="font-size:13px; color:var(--text-muted); margin-top:8px;">अभी कोई सक्रिय फ़ोटो अनाउंसमेंट नहीं है।</p>`;
+        return;
+      }
+      box.innerHTML = keys.map((k) => {
+        const a = obj[k];
+        const delBtn = isSessionOwner
+          ? `<button class="btn btn-danger" style="margin-top:8px;" onclick="window.__deleteAnnounce('${k}')">हटाएँ</button>`
+          : "";
+        return `
+          <div class="list-item">
+            <div style="font-size:13px; font-weight:700;">${escapeHtml(a.caption || "अनाउंसमेंट")}</div>
+            <img class="announce-img" src="${a.imageData}" alt="Announcement Photo" />
+            ${delBtn}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.__deleteAnnounce = async (k) => {
+      if (!isSessionOwner) return;
+      await remove(ref(db, "announcements/" + k));
+    };
+
+    // Owner Social & Support Links
+    function renderOwnerSocialLinks() {
+      const s = siteConfig.social || {};
+      const rows = [];
+      if (s.facebook) rows.push(`<div><strong>Facebook:</strong> <a href="${escapeHtml(s.facebook)}" target="_blank" style="color:#fdba74;">${escapeHtml(s.facebook)}</a></div>`);
+      if (s.youtube) rows.push(`<div><strong>YouTube:</strong> <a href="${escapeHtml(s.youtube)}" target="_blank" style="color:#fdba74;">${escapeHtml(s.youtube)}</a></div>`);
+      if (s.instagram) rows.push(`<div><strong>Instagram:</strong> <a href="${escapeHtml(s.instagram)}" target="_blank" style="color:#fdba74;">${escapeHtml(s.instagram)}</a></div>`);
+      if (s.whatsapp) rows.push(`<div><strong>WhatsApp:</strong> <span style="color:#4ade80;">${escapeHtml(s.whatsapp)}</span></div>`);
+
+      $("owner-links-view").innerHTML = rows.length
+        ? rows.join("")
+        : `<p style="font-size:13px; color:var(--text-muted);">सपोर्ट लिंक अभी सेट नहीं किए गए हैं।</p>`;
+    }
+
+    $("save-owner-links-btn").addEventListener("click", async () => {
+      if (!isSessionOwner) return;
+      await update(ref(db, "siteConfig/social"), {
+        facebook: $("inp-fb").value.trim(),
+        youtube: $("inp-yt").value.trim(),
+        instagram: $("inp-ig").value.trim(),
+        whatsapp: $("inp-wa").value.trim()
+      });
+      alert("Owner डिटेल्स सेव हो गईं!");
+    });
+
+    // Auth State Listener
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        $("login-screen").classList.add("hidden");
+        $("app-screen").classList.remove("hidden");
+        $("user-name").textContent = user.displayName || "Player";
+        $("user-email").textContent = user.email || "";
+        subscribeUserWallet(user.email);
+        applyOwnerUI();
+      } else {
+        isSessionOwner = false;
+        $("menu-drawer").classList.add("hidden");
+        $("app-screen").classList.add("hidden");
+        $("login-screen").classList.remove("hidden");
+        applyOwnerUI();
+      }
+    });
+  </script>
 </body>
 </html>
