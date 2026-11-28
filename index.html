@@ -1634,5 +1634,101 @@ function renderAll() {
 
 renderAll();
 </script>
+  <!-- FF HUNTER - OWNER PANEL (HINGLISH) -->
+<div id="hunterOwnerBox" style="max-width:600px;margin:24px auto;padding:16px;border:1px solid #444;border-radius:10px;background:#141414;color:#fff;font-family:sans-serif;">
+  <h3 style="margin:0 0 10px;">Owner Controls (Guild Test)</h3>
+  <div id="ownerLockArea" style="display:flex;gap:8px;flex-wrap:wrap;">
+    <input id="ownerPinInput" type="password" placeholder="Owner PIN daalein" style="padding:8px 10px;border-radius:6px;border:1px solid #666;background:#222;color:#fff;flex:1;">
+    <button id="ownerUnlockBtn" type="button" style="padding:8px 14px;border:none;border-radius:6px;background:#e11d48;color:#fff;cursor:pointer;">Unlock</button>
+    <button id="ownerLockBtn" type="button" style="display:none;padding:8px 14px;border:none;border-radius:6px;background:#374151;color:#fff;cursor:pointer;">Lock</button>
+  </div>
+  <div id="ownerGuildList" style="margin-top:14px;"></div>
+</div>
+
+<script type="module">
+  import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // Apna Owner PIN yahan set karein
+  const OWNER_PIN = "1234";
+
+  // Page mein pehle se bane Firebase app se automatically connect hoga
+  const db = getDatabase();
+  const guildRef = ref(db, "guildTests");
+
+  const pinInput = document.getElementById("ownerPinInput");
+  const unlockBtn = document.getElementById("ownerUnlockBtn");
+  const lockBtn = document.getElementById("ownerLockBtn");
+  const listBox = document.getElementById("ownerGuildList");
+
+  let isUnlocked = false;
+  let latestData = null;
+
+  function renderEntries() {
+    if (!isUnlocked) {
+      listBox.innerHTML = "<p style='color:#aaa;font-size:14px;'>Guild test list dekhne ke liye Owner PIN daalkar Unlock karein.</p>";
+      return;
+    }
+    if (!latestData) {
+      listBox.innerHTML = "<p style='color:#aaa;font-size:14px;'>Abhi koi guild test form nahi aaya hai.</p>";
+      return;
+    }
+
+    const entries = Object.entries(latestData);
+    listBox.innerHTML = entries.map(([id, item]) => {
+      const name = item?.name || item?.playerName || item?.ign || "Player";
+      const uid = item?.uid || item?.ffId || item?.id || "-";
+      const extra = item?.level ? ` | Level: ${item.level}` : "";
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border:1px solid #333;border-radius:8px;background:#1e1e1e;">
+          <div style="font-size:14px;line-height:1.4;">
+            <strong>${name}</strong> <span style="color:#bbb;">(ID: ${uid}${extra})</span>
+          </div>
+          <button data-del-id="${id}" type="button" style="padding:6px 12px;border:none;border-radius:6px;background:#dc2626;color:#fff;cursor:pointer;">Delete</button>
+        </div>
+      `;
+    }).join("");
+
+    listBox.querySelectorAll("button[data-del-id]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const entryId = btn.getAttribute("data-del-id");
+        const ok = confirm("Kya aap is guild form ko hamesha ke liye delete karna chahte hain?");
+        if (!ok) return;
+        try {
+          await remove(ref(db, `guildTests/${entryId}`));
+        } catch (err) {
+          alert("Delete karne mein dikkat aayi: " + err.message);
+        }
+      });
+    });
+  }
+
+  unlockBtn.addEventListener("click", () => {
+    if (pinInput.value.trim() === OWNER_PIN) {
+      isUnlocked = true;
+      pinInput.style.display = "none";
+      unlockBtn.style.display = "none";
+      lockBtn.style.display = "inline-block";
+      renderEntries();
+    } else {
+      alert("Galat PIN! Dobara try karein.");
+    }
+  });
+
+  lockBtn.addEventListener("click", () => {
+    isUnlocked = false;
+    pinInput.value = "";
+    pinInput.style.display = "inline-block";
+    unlockBtn.style.display = "inline-block";
+    lockBtn.style.display = "none";
+    renderEntries();
+  });
+
+  onValue(guildRef, (snapshot) => {
+    latestData = snapshot.val();
+    renderEntries();
+  });
+
+  renderEntries();
+</script>
 </body>
 </html>
