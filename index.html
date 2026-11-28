@@ -921,7 +921,6 @@ footer {
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
   import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -935,35 +934,38 @@ footer {
     measurementId: "G-ZQVNV069L6"
   };
 
-  const app = initializeApp(firebaseConfig);
-  try { getAnalytics(app); } catch (e) {}
-  const db = getDatabase(app);
+  try {
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
 
-  window.__ffCloud = {
-    async saveSharedState(sharedData) {
-      await set(ref(db, "hunter_hub_shared"), sharedData);
-    },
-    async loadInitialSharedState(fallbackData) {
-      const snap = await get(ref(db, "hunter_hub_shared"));
-      if (snap.exists() && snap.val()) {
-        return snap.val();
-      }
-      await set(ref(db, "hunter_hub_shared"), fallbackData);
-      return fallbackData;
-    },
-    subscribeSharedState(onRemoteChange) {
-      onValue(ref(db, "hunter_hub_shared"), (snap) => {
+    window.__ffCloud = {
+      async saveSharedState(sharedData) {
+        await set(ref(db, "hunter_hub_shared"), sharedData);
+      },
+      async loadInitialSharedState(fallbackData) {
+        const snap = await get(ref(db, "hunter_hub_shared"));
         if (snap.exists() && snap.val()) {
-          onRemoteChange(snap.val());
+          return snap.val();
         }
-      }, (err) => {
-        console.warn("Firebase RTDB read warning:", err);
-      });
-    }
-  };
+        await set(ref(db, "hunter_hub_shared"), fallbackData);
+        return fallbackData;
+      },
+      subscribeSharedState(onRemoteChange) {
+        onValue(ref(db, "hunter_hub_shared"), (snap) => {
+          if (snap.exists() && snap.val()) {
+            onRemoteChange(snap.val());
+          }
+        }, (err) => {
+          console.warn("Firebase RTDB read warning:", err);
+        });
+      }
+    };
 
-  if (typeof window.__onFirebaseReady === "function") {
-    window.__onFirebaseReady();
+    if (typeof window.__onFirebaseReady === "function") {
+      window.__onFirebaseReady();
+    }
+  } catch (err) {
+    console.warn("Firebase offline/fallback mode:", err);
   }
 </script>
 
@@ -1105,15 +1107,21 @@ function switchView(viewName) {
 
 function switchTournTab(tab, btn) {
   document.querySelectorAll('#view-tournaments .sub-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
   ['upcoming', 'completed', 'manage'].forEach(id => {
     const el = document.getElementById('tourn-tab-' + id);
     if (el) el.style.display = (id === tab) ? 'block' : 'none';
   });
 }
 
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('open');
+}
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
+}
 
 function openLoginModal() {
   if (state.user) {
@@ -1328,8 +1336,7 @@ async function updateGuildUid() {
 function toggleRulesEditor() {
   const box = document.getElementById('guildRulesEditorBox');
   if (box.style.display === 'none') {
-    document.getElementById('guildRulesTextarea').value = state.guildRules.join('
-');
+    document.getElementById('guildRulesTextarea').value = state.guildRules.join('\n');
     box.style.display = 'block';
   } else {
     box.style.display = 'none';
@@ -1338,8 +1345,7 @@ function toggleRulesEditor() {
 
 async function saveGuildRules() {
   const lines = document.getElementById('guildRulesTextarea').value
-    .split('
-')
+    .split('\n')
     .map(x => x.trim())
     .filter(Boolean);
   if (lines.length) {
