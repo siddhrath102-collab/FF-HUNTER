@@ -74,7 +74,6 @@
       padding: 16px; margin-bottom: 14px;
     }
     .card h3 { margin-bottom: 10px; font-size: 1.05rem; color: #ff9d54; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     input, textarea, select {
       width: 100%; background: var(--card-2); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
@@ -103,7 +102,7 @@
     <div id="login-view" class="login-card">
       <div class="pill" style="margin-bottom: 12px; display: inline-block;">🇮🇳 INDIAN GAMING COMMUNITY</div>
       <h2>HUNTER HUB</h2>
-      <p>Google से साइन इन करें और गिल्ड हब, टूर्नामेंट, कम्युनिटी चैट और Hunter Tokens से जुड़ें。</p>
+      <p>Google से साइन इन करें और गिल्ड हब, टूर्नामेंट, कम्युनिटी चैट और Hunter Tokens से जुड़ें।</p>
       <button id="google-login-btn" class="btn-primary" style="width: 100%;">Google से लॉगिन करें</button>
     </div>
 
@@ -207,7 +206,7 @@
       <section id="tab-owner" class="panel">
         <div class="card">
           <h3>ओनर डिटेल्स &amp; सेशन मोड</h3>
-          <p class="muted" style="margin-bottom: 10px;">ओनर मोड केवल इस ब्राउज़र सेशन के लिए PIN से अनलॉक होता है。</p>
+          <p class="muted" style="margin-bottom: 10px;">ओनर मोड केवल इस ब्राउज़र सेशन के लिए PIN से अनलॉक होता है।</p>
           <div id="owner-pin-box" class="row-gap">
             <input id="owner-pin-input" type="password" placeholder="Owner PIN दर्ज करें" style="margin-bottom: 0;" />
             <button id="unlock-owner-btn" class="btn-primary">अनलॉक करें</button>
@@ -229,6 +228,7 @@
       getAuth,
       GoogleAuthProvider,
       signInWithRedirect,
+      getRedirectResult,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -236,7 +236,6 @@
       getDatabase,
       ref,
       set,
-      get,
       push,
       onValue,
       runTransaction
@@ -266,6 +265,20 @@
     let currentUser = null;
     let isOwnerSession = sessionStorage.getItem("hunter_owner_mode") === "true";
 
+    function showAppForUser(user) {
+      currentUser = user;
+      if (user) {
+        $("login-view").classList.add("hidden");
+        $("app-view").classList.remove("hidden");
+        $("user-name").textContent = user.displayName || "Player";
+        syncOwnerUI();
+        startListeners(user);
+      } else {
+        $("app-view").classList.add("hidden");
+        $("login-view").classList.remove("hidden");
+      }
+    }
+
     function syncOwnerUI() {
       $("owner-badge").classList.toggle("hidden", !isOwnerSession);
       $("owner-guild-controls").classList.toggle("hidden", !isOwnerSession);
@@ -289,7 +302,7 @@
       try {
         await signInWithRedirect(auth, provider);
       } catch (err) {
-        alert("लॉगिन में समस्या आई: " + err.message);
+        alert("लॉगिन में समस्या आई: " + err.code + " — " + err.message);
       }
     });
 
@@ -302,7 +315,7 @@
 
     $("unlock-owner-btn").addEventListener("click", () => {
       if ($("owner-pin-input").value === OWNER_PIN) {
-        isSessionOwner = true;
+        isOwnerSession = true;
         sessionStorage.setItem("hunter_owner_mode", "true");
         $("owner-pin-input").value = "";
         syncOwnerUI();
@@ -313,7 +326,7 @@
     });
 
     $("lock-owner-btn").addEventListener("click", () => {
-      isSessionOwner = false;
+      isOwnerSession = false;
       sessionStorage.removeItem("hunter_owner_mode");
       syncOwnerUI();
     });
@@ -383,6 +396,7 @@
           div.className = "card";
           const expDate = new Date(a.expiresAt).toLocaleString();
           div.innerHTML = `<p class="muted">समाप्ति: ${expDate}</p><img class="announce-img" src="${a.imageUrl}" alt="Announcement Photo" />`;
+          list.appendChild(div);
         });
       });
     }
@@ -438,7 +452,7 @@
       await runTransaction(ref(db, `users/${toUid}/tokens`), (curr) => (curr ?? 0) + amount);
       $("transfer-uid").value = "";
       $("transfer-amount").value = "";
-      alert(`${amount} Hunter Tokens ट्रांसफर हो गए。`);
+      alert(`${amount} Hunter Tokens ट्रांसफर हो गए।`);
     });
 
     $("grant-token-btn").addEventListener("click", async () => {
@@ -468,18 +482,18 @@
       $("announce-img-url").value = "";
     });
 
+    getRedirectResult(auth)
+      .then((result) => {
+        if (result && result.user) {
+          showAppForUser(result.user);
+        }
+      })
+      .catch((err) => {
+        alert("Redirect Error: " + err.code + " — " + err.message);
+      });
+
     onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      if (user) {
-        $("login-view").classList.add("hidden");
-        $("app-view").classList.remove("hidden");
-        $("user-name").textContent = user.displayName || "Player";
-        syncOwnerUI();
-        startListeners(user);
-      } else {
-        $("app-view").classList.add("hidden");
-        $("login-view").classList.remove("hidden");
-      }
+      showAppForUser(user);
     });
   </script>
 </body>
