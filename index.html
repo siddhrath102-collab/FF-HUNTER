@@ -1,392 +1,564 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101411">
-  <title>HUNTER HUB — Indian Gaming Community</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUNTER ARENA — Pro Gaming & Creator Studio</title>
   <style>
-    :root{--bg:#0b100e;--panel:#141c18;--panel2:#1b2720;--text:#f3f5f2;--muted:#aab7ae;--saffron:#ff922e;--green:#24c477;--line:#2b3930;--red:#ff6464}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#263226 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-    .tricolor{height:6px;background:linear-gradient(90deg,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66%)}
-    header{padding:18px max(16px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);background:#101713eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-    .brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand h1{margin:0;font-size:clamp(23px,4vw,32px);letter-spacing:1.5px}.brand h1 span{color:var(--saffron)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
-    .wallet{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13px}.pill{background:var(--panel2);border:1px solid var(--line);padding:7px 11px;border-radius:30px}.owner{color:#a9ffcf;border-color:#258958}
-    main{max-width:1100px;margin:24px auto;padding:0 15px 50px}.card{background:linear-gradient(145deg,#17211b,#111813);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:16px;box-shadow:0 10px 28px #0003}
-    h2,h3{margin:0 0 13px}h2{font-size:21px}h3{font-size:16px;color:#ffd0a0}.muted{color:var(--muted)}.hidden{display:none!important}
-    .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 13px;scrollbar-width:thin}.tab{white-space:nowrap;background:#17211b;border:1px solid var(--line);color:var(--text);border-radius:30px;padding:10px 14px;cursor:pointer}.tab.active{background:linear-gradient(100deg,#9a4b12,#1b7046);border-color:#b77a3f}
-    button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,var(--saffron),#f0bd54);color:#21160b;font-weight:750;cursor:pointer}button.secondary{background:#26352c;color:#f3f5f2;border:1px solid #3a5142}button.danger{background:#532727;color:#fff;border:1px solid #8a4545}button:disabled{opacity:.55;cursor:not-allowed}
-    input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #35483b;background:#0d1510;color:var(--text);outline:none;margin:6px 0 12px;font:inherit}textarea{min-height:90px;resize:vertical}label{font-size:13px;color:#c6d1c9}
-    .formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{padding:13px;background:#0e1711;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow-wrap:anywhere}.item p{margin:6px 0}.notice{border-left:4px solid var(--saffron)}.success{color:#7be3a9}.error{color:#ff8585}.msg{font-size:13px;white-space:pre-wrap;margin-top:9px}.rule{padding:10px 12px;border-bottom:1px solid var(--line);color:#dce5de}.rule:last-child{border:0}
-    .login{max-width:470px;margin:7vh auto}.center{text-align:center}.uid{font-family:ui-monospace,monospace;word-break:break-all;color:#a7e6bf}.small{font-size:12px}.chatbox{max-height:430px;overflow:auto}.chatline{padding:9px 10px;border-bottom:1px solid #26342b}.chatline strong{color:#ffc184}.chatline time{color:#8e9d93;font-size:11px;margin-left:8px}
-    footer{text-align:center;color:#718078;font-size:12px;padding:20px}
-    @media(max-width:600px){header{position:static;padding:14px}.formrow{grid-template-columns:1fr}.card{padding:15px}.wallet{width:100%}.brand{align-items:flex-start}}
+    :root {
+      --bg: #090a0c;
+      --surface: #111318;
+      --surface-2: #181b22;
+      --border: #252934;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5e7eb;
+      --accent-text: #090a0c;
+      --subtle-highlight: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrapper {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .logo span {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: block;
+      letter-spacing: 0.3px;
+      text-transform: none;
+    }
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .nav-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { color: var(--text); border-color: #3b4252; }
+    .nav-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .card p.desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    label strong { color: var(--text); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: #525b70;
+    }
+    .btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .reaction-pad {
+      height: 210px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      padding: 16px;
+      transition: background 0.12s ease;
+    }
+    .reaction-pad.ready {
+      background: #1e293b;
+      border-color: var(--subtle-highlight);
+    }
+    .reaction-pad.go {
+      background: #f3f4f6;
+      color: #090a0c;
+    }
+    .stat-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-box span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .stat-box strong {
+      font-size: 1.15rem;
+    }
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .list-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
   </style>
 </head>
 <body>
-<div class="tricolor"></div>
-<header>
-  <div class="brand">
-    <div><h1>HUNTER <span>HUB</span></h1><div class="sub">INDIAN GAMING COMMUNITY • FREE FIRE &amp; BGMI • FF HUNTER COMMUNITY</div></div>
-    <div id="userBar" class="wallet hidden">
-      <span class="pill" id="userName">खिलाड़ी</span><span class="pill">🪙 <b id="headerBalance">0</b> Hunter Tokens</span>
-      <span id="ownerBadge" class="pill owner hidden">OWNER MODE</span><button class="secondary" id="logoutBtn">लॉगआउट</button>
-    </div>
-  </div>
-</header>
+  <div class="wrapper">
+    <header>
+      <div class="logo">
+        HUNTER ARENA
+        <span>Esports Control &amp; Creator Workspace</span>
+      </div>
+      <div class="status-bar">
+        <span class="dot"></span>
+        <span id="live-clock">--:--</span>
+        <span>•</span>
+        <span>FF HUNTER Edition</span>
+      </div>
+    </header>
 
-<main>
-  <section id="loginScreen" class="card login">
-    <div class="center"><h2>HUNTER HUB में आपका स्वागत है</h2><p class="muted">अपनी कम्युनिटी से जुड़ने के लिए लॉगिन करें।</p></div>
-    <label for="fastName">आपका गेमिंग नाम</label><input id="fastName" maxlength="24" value="FF HUNTER" placeholder="अपना गेमिंग नाम लिखें">
-    <button id="fastLogin" style="width:100%">तुरंत प्रवेश करें (Fast Login)</button>
-    <div class="center muted" style="padding:12px">— या —</div>
-    <button id="googleLogin" class="secondary" style="width:100%">Google से लॉगिन करें</button>
-    <div id="loginMsg" class="msg" role="status"></div>
-  </section>
-
-  <section id="appScreen" class="hidden">
-    <nav class="tabs" aria-label="मुख्य टैब">
-      <button class="tab active" data-tab="guild">गिल्ड हब</button><button class="tab" data-tab="tournaments">टूर्नामेंट</button>
-      <button class="tab" data-tab="chat">चैट (1h)</button><button class="tab" data-tab="tokens">Hunter Tokens</button>
-      <button class="tab" data-tab="announcements">अनाउंसमेंट</button><button class="tab" data-tab="owner">ओनर डिटेल्स</button>
+    <nav>
+      <button class="nav-btn active" data-target="sens">सेंसिटिविटी &amp; HUD</button>
+      <button class="nav-btn" data-target="reflex">रिफ़्लेक्स टेस्टर</button>
+      <button class="nav-btn" data-target="tactics">स्कोड प्लानर</button>
+      <button class="nav-btn" data-target="checklist">क्रिएटर चेकलिस्ट</button>
     </nav>
 
-    <section id="panel-guild" class="panel">
-      <div class="card"><h2>⚔️ गिल्ड हब</h2><h3>गिल्ड के नियम</h3>
-        <div class="rule">1. सभी खिलाड़ियों का सम्मान करें। गाली-गलौज और बदतमीज़ी मना है।</div>
-        <div class="rule">2. टीम के साथ मिलकर खेलें और स्क्वाड कोऑर्डिनेशन बनाए रखें।</div>
-        <div class="rule">3. हर हफ्ते कम से कम 1000 Glory बनाना अनिवार्य है।</div>
-      </div>
-      <div class="card"><h2>📢 लाइव गिल्ड नोटिस</h2><div id="guildNotice" class="item notice">नोटिस लोड हो रहा है…</div>
-        <div id="noticeAdmin" class="hidden"><label for="noticeInput">नया गिल्ड नोटिस</label><textarea id="noticeInput" placeholder="यहाँ नोटिस लिखें"></textarea><button id="saveNotice">नोटिस अपडेट करें</button></div>
-      </div>
-    </section>
+    <!-- 1. Sensitivity & HUD Configurator -->
+    <section id="sens" class="section active">
+      <div class="grid">
+        <div class="card">
+          <h2>प्रो सेंसिटिविटी सेटअप (0–200)</h2>
+          <p class="desc">अपने डिवाइस और क्लॉ ग्रिप के हिसाब से वैल्यू सेट करें और सेव करें।</p>
 
-    <section id="panel-tournaments" class="panel hidden">
-      <div class="card"><h2>🏆 टूर्नामेंट्स</h2><div id="tournamentList" class="muted">टूर्नामेंट लोड हो रहे हैं…</div></div>
-      <div id="tournamentAdmin" class="card hidden"><h3>नया टूर्नामेंट जोड़ें</h3><label>टूर्नामेंट का नाम</label><input id="tourName" maxlength="70" placeholder="जैसे: Solo Battle">
-        <label>प्राइज़ / एंट्री डिटेल</label><textarea id="tourDetails" maxlength="500" placeholder="प्राइज़ और एंट्री की जानकारी"></textarea><button id="addTournament">टूर्नामेंट जोड़ें</button></div>
-    </section>
+          <label>General <strong id="val-gen">185</strong></label>
+          <input type="range" id="rng-gen" min="0" max="200" value="185" />
 
-    <section id="panel-chat" class="panel hidden">
-      <div class="card"><h2>💬 कम्युनिटी चैट</h2><p class="muted small">यहाँ केवल पिछले 1 घंटे के मैसेज दिखेंगे।</p><div id="chatList" class="item chatbox">चैट लोड हो रही है…</div>
-        <label for="chatInput">अपना मैसेज</label><textarea id="chatInput" maxlength="500" placeholder="मैसेज लिखें…"></textarea><button id="sendChat">मैसेज भेजें</button><div id="chatMsg" class="msg"></div>
-      </div>
-    </section>
+          <label>Red Dot <strong id="val-red">170</strong></label>
+          <input type="range" id="rng-red" min="0" max="200" value="170" />
 
-    <section id="panel-tokens" class="panel hidden">
-      <div class="card"><h2>🪙 Hunter Tokens वॉलेट</h2><p>आपका UID:</p><div id="myUid" class="uid"></div><h3>लाइव बैलेंस: <span id="myBalance">0</span> Tokens</h3>
-        <div class="formrow"><div><label>जिस UID पर भेजना है</label><input id="recipientUid" placeholder="दूसरे खिलाड़ी का Firebase UID"></div><div><label>कितने टोकन भेजने हैं</label><input id="transferAmount" type="number" min="1" step="1" placeholder="जैसे 10"></div></div>
-        <button id="transferBtn">टोकन ट्रांसफर करें</button><div id="transferMsg" class="msg"></div>
-      </div>
-      <div id="grantAdmin" class="card hidden"><h3>Owner: किसी UID को टोकन दें</h3><label>खिलाड़ी का UID</label><input id="grantUid" placeholder="Firebase UID"><label>टोकन की संख्या</label><input id="grantAmount" type="number" min="1" step="1" placeholder="जैसे 100"><button id="grantBtn">टोकन जारी करें</button><div id="grantMsg" class="msg"></div></div>
-    </section>
+          <label>2x Scope <strong id="val-2x">160</strong></label>
+          <input type="range" id="rng-2x" min="0" max="200" value="160" />
 
-    <section id="panel-announcements" class="panel hidden">
-      <div class="card"><h2>🖼️ फोटो अनाउंसमेंट</h2><div id="announcementList" class="muted">अनाउंसमेंट लोड हो रहे हैं…</div></div>
-      <div id="announcementAdmin" class="card hidden"><h3>नई फोटो अनाउंसमेंट पोस्ट करें</h3><label>फोटो URL (https:// से शुरू हो)</label><input id="photoUrl" type="url" placeholder="https://example.com/photo.jpg"><label>एक्सपायरी</label><select id="photoExpiry"><option value="1">1 दिन</option><option value="2">2 दिन</option></select><button id="postAnnouncement">अनाउंसमेंट पोस्ट करें</button><div id="announcementMsg" class="msg"></div></div>
-    </section>
+          <label>4x Scope <strong id="val-4x">148</strong></label>
+          <input type="range" id="rng-4x" min="0" max="200" value="148" />
 
-    <section id="panel-owner" class="panel hidden">
-      <div class="card"><h2>🔐 ओनर डिटेल्स</h2><p class="muted">Owner Mode को इस ब्राउज़र से अनलॉक या लॉक करें।</p>
-        <div id="ownerLocked"><label for="ownerPin">Owner PIN</label><input id="ownerPin" type="password" autocomplete="off" placeholder="PIN दर्ज करें"><button id="unlockOwner">Owner Mode अनलॉक करें</button></div>
-        <div id="ownerUnlocked" class="hidden"><p class="success">Owner Mode इस सेशन में अनलॉक है।</p><button id="lockOwner" class="danger">Owner Mode लॉक करें</button></div>
-        <p class="small muted">सुरक्षा सूचना: फ्रंटएंड PIN केवल इंटरफ़ेस लॉक है। इसे असली सुरक्षा न मानें; उत्पादन वेबसाइट में सर्वर-साइड सत्यापन और Firebase Security Rules लगाएँ।</p><div id="ownerMsg" class="msg"></div>
+          <label>Fire Button Size (%) <strong id="val-fire">45</strong></label>
+          <input type="range" id="rng-fire" min="20" max="80" value="45" />
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="save-sens-btn">सेटअप सेव करें</button>
+            <button class="btn btn-outline" id="copy-sens-btn">कोड कॉपी करें</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>डिवाइस प्रोफ़ाइल नोट्स</h2>
+          <p class="desc">अलग-अलग फोन या टैबलेट के लिए अपनी बेस्ट DPI और सेंसिटिविटी याद रखें।</p>
+          <select id="device-select">
+            <option value="Mobile (Default DPI)">Mobile — Default DPI</option>
+            <option value="Tablet (400 DPI)">Tablet — 400 DPI</option>
+            <option value="Low-End Smooth Setup">2GB/3GB RAM — Smooth Setup</option>
+          </select>
+          <textarea id="hud-notes" rows="5" placeholder="जैसे: 3-Finger Claw, SMG Rush के लिए ड्रैग स्पीड मध्यम रखें..."></textarea>
+          <p id="save-status" class="desc" style="margin-bottom:0;">तैयार</p>
+        </div>
       </div>
     </section>
-  </section>
-</main>
-<footer>HUNTER HUB • खेलें, सम्मान करें और साथ बढ़ें 🇮🇳</footer>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
-    getRedirectResult, onAuthStateChanged, signInAnonymously, updateProfile, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import {
-    getDatabase, ref, onValue, set, push, runTransaction, serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+    <!-- 2. Reflex & Reaction Tester -->
+    <section id="reflex" class="section">
+      <div class="card">
+        <h2>रिएक्शन स्पीड टेस्ट (ms)</h2>
+        <p class="desc">बॉक्स पर क्लिक करें। जैसे ही बॉक्स सफ़ेद हो, तुरंत दोबारा टैप करें।</p>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCOQiuJ_bnYB_MK4ErRK26K7Lb0W1KY2y4",
-    authDomain: "hunter-hub-e2eb7.firebaseapp.com",
-    databaseURL: "https://hunter-hub-e2eb7-default-rtdb.firebaseio.com",
-    projectId: "hunter-hub-e2eb7",
-    storageBucket: "hunter-hub-e2eb7.firebasestorage.app",
-    messagingSenderId: "975478823124",
-    appId: "1:975478823124:web:379e5b912b0a221660c341",
-    measurementId: "G-ZQVNV069L6"
-  };
+        <div id="reaction-pad" class="reaction-pad">
+          <strong id="pad-title" style="font-size:1.15rem;">शुरू करने के लिए टैप करें</strong>
+          <span id="pad-sub" style="font-size:0.85rem; opacity:0.8; margin-top:4px;">1v1 कस्टम और क्लोज़ रेंज रिफ़्लेक्स चेक करें</span>
+        </div>
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getDatabase(app);
-  const provider = new GoogleAuthProvider();
-  const $ = (id) => document.getElementById(id);
-  const OWNER_PIN = "Hunterbrotru"; // क्लाइंट कोड में दिखने वाला PIN: सुरक्षित प्रमाणीकरण नहीं।
-  const OWNER_SESSION_KEY = "hunterHubOwnerMode";
-  const CHAT_MAX_AGE = 60 * 60 * 1000;
-  let currentUser = null;
-  let ownerMode = sessionStorage.getItem(OWNER_SESSION_KEY) === "1";
-  let balanceListenerStartedFor = null;
-  let balanceValue = 0;
-  let stopChatListener = null;
+        <div class="stat-row">
+          <div class="stat-box"><span>आखिरी स्कोर</span><strong id="last-ms">- ms</strong></div>
+          <div class="stat-box"><span>बेस्ट रिकॉर्ड</span><strong id="best-ms">- ms</strong></div>
+          <div class="stat-box"><span>रैंक ग्रेड</span><strong id="reflex-rank">-</strong></div>
+        </div>
+      </div>
+    </section>
 
-  function showMessage(id, message, isError = false) {
-    const el = $(id);
-    if (!el) return;
-    el.textContent = message;
-    el.className = "msg " + (isError ? "error" : "success");
-  }
-  function safeText(value) { return String(value ?? "").replace(/[<>]/g, ""); }
-  function setVisible(id, visible) { $(id).classList.toggle("hidden", !visible); }
-  function formatDate(ms) {
-    return new Date(ms).toLocaleString("hi-IN", {dateStyle:"medium",timeStyle:"short"});
-  }
-  function authError(error) {
-    const code = error?.code || "unknown";
-    const message = error?.message || "कृपया दोबारा कोशिश करें।";
-    showMessage("loginMsg", `लॉगिन एरर (${code}): ${message}`, true);
-  }
-  function updateOwnerUI() {
-    setVisible("ownerBadge", ownerMode);
-    setVisible("noticeAdmin", ownerMode);
-    setVisible("tournamentAdmin", ownerMode);
-    setVisible("grantAdmin", ownerMode);
-    setVisible("announcementAdmin", ownerMode);
-    setVisible("ownerLocked", !ownerMode);
-    setVisible("ownerUnlocked", ownerMode);
-  }
-  function renderUser(user) {
-    $("userName").textContent = user.displayName || user.email || "खिलाड़ी";
-    $("myUid").textContent = user.uid;
-    setVisible("loginScreen", false);
-    setVisible("appScreen", true);
-    setVisible("userBar", true);
-    updateOwnerUI();
-  }
-  async function ensureStartingBalance(uid) {
-    const balanceRef = ref(db, `balances/${uid}`);
-    await runTransaction(balanceRef, current => current === null ? 100 : current);
-  }
-  function watchBalance(uid) {
-    if (balanceListenerStartedFor === uid) return;
-    balanceListenerStartedFor = uid;
-    onValue(ref(db, `balances/${uid}`), snap => {
-      balanceValue = Number(snap.val() ?? 0);
-      $("myBalance").textContent = balanceValue;
-      $("headerBalance").textContent = balanceValue;
-    }, error => showMessage("transferMsg", `बैलेंस एरर: ${error.message}`, true));
-  }
-  function watchNotice() {
-    onValue(ref(db, "guild/notice"), snap => {
-      $("guildNotice").textContent = snap.val() || "अभी कोई नया नोटिस नहीं है।";
-    }, error => $("guildNotice").textContent = `नोटिस लोड नहीं हुआ: ${error.message}`);
-  }
-  function watchTournaments() {
-    onValue(ref(db, "tournaments"), snap => {
-      const data = snap.val() || {};
-      const entries = Object.entries(data).sort((a,b) => Number(b[1]?.createdAt || 0) - Number(a[1]?.createdAt || 0));
-      $("tournamentList").replaceChildren();
-      if (!entries.length) { $("tournamentList").textContent = "अभी कोई टूर्नामेंट उपलब्ध नहीं है।"; return; }
-      entries.forEach(([id, item]) => {
-        const box = document.createElement("div"); box.className = "item";
-        const title = document.createElement("h3"); title.textContent = item.name || "टूर्नामेंट";
-        const details = document.createElement("p"); details.textContent = item.details || "डिटेल उपलब्ध नहीं";
-        box.append(title, details); $("tournamentList").append(box);
+    <!-- 3. Squad Tactical Planner -->
+    <section id="tactics" class="section">
+      <div class="card">
+        <h2>मैच और स्कोड प्लानर</h2>
+        <p class="desc">BR Rank या CS कस्टम के लिए मैप, ड्रॉप ज़ोन और रणनीति जोड़ें।</p>
+        <div class="grid" style="grid-template-columns: 1fr 1fr auto; gap:8px; margin-bottom:12px;">
+          <input type="text" id="tactic-map" placeholder="मैप / मोड (जैसे: Bermuda BR)" style="margin:0;" />
+          <input type="text" id="tactic-plan" placeholder="रणनीति (जैसे: Peak सेफ लैंडिंग + SMG Rush)" style="margin:0;" />
+          <button class="btn" id="add-tactic-btn">जोड़ें</button>
+        </div>
+        <div id="tactic-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. Creator & Tournament Checklist -->
+    <section id="checklist" class="section">
+      <div class="card">
+        <h2>गेमप्ले &amp; वीडियो अपलोड चेकलिस्ट</h2>
+        <p class="desc">रिकॉर्डिंग, एडिटिंग और मैच से पहले ज़रूरी स्टेप्स ट्रैक करें।</p>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <input type="text" id="task-input" placeholder="नया टास्क जोड़ें (जैसे: Voiceover रिकॉर्ड करना)" style="margin:0;" />
+          <button class="btn" id="add-task-btn">ऐड</button>
+        </div>
+        <div id="task-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      HUNTER ARENA • Minimal Monochrome Edition • All data saved locally in your browser
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // Live Clock
+    function updateClock() {
+      const now = new Date();
+      $("live-clock").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // Navigation Tabs
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        $(btn.dataset.target).classList.add("active");
       });
-    }, error => $("tournamentList").textContent = `लोड एरर: ${error.message}`);
-  }
-  function watchChat() {
-    if (stopChatListener) stopChatListener();
-    stopChatListener = onValue(ref(db, "chat"), snap => {
-      const data = snap.val() || {};
-      const cutoff = Date.now() - CHAT_MAX_AGE;
-      const messages = Object.entries(data)
-        .map(([id, item]) => ({id, ...item}))
-        .filter(item => Number(item.timestamp || 0) >= cutoff)
-        .sort((a,b) => Number(a.timestamp) - Number(b.timestamp));
-      const list = $("chatList"); list.replaceChildren();
-      if (!messages.length) { list.textContent = "पिछले 1 घंटे में कोई मैसेज नहीं है।"; return; }
-      messages.forEach(item => {
-        const line = document.createElement("div"); line.className = "chatline";
-        const name = document.createElement("strong"); name.textContent = item.name || "खिलाड़ी";
-        const time = document.createElement("time"); time.textContent = formatDate(Number(item.timestamp));
-        const body = document.createElement("div"); body.textContent = item.text || "";
-        line.append(name, time, body); list.append(line);
-      });
-    }, error => $("chatList").textContent = `चैट एरर: ${error.message}`);
-  }
-  function watchAnnouncements() {
-    onValue(ref(db, "announcements"), snap => {
-      const now = Date.now(), data = snap.val() || {};
-      const items = Object.values(data).filter(item => Number(item.expiresAt || 0) > now);
-      const list = $("announcementList"); list.replaceChildren();
-      if (!items.length) { list.textContent = "अभी कोई सक्रिय अनाउंसमेंट नहीं है।"; return; }
-      items.sort((a,b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)).forEach(item => {
-        const box = document.createElement("div"); box.className = "item";
-        const img = document.createElement("img"); img.src = item.photoUrl; img.alt = "कम्युनिटी अनाउंसमेंट"; img.loading = "lazy";
-        img.style.cssText = "display:block;width:100%;max-height:360px;object-fit:contain;border-radius:9px;background:#080d09";
-        img.onerror = () => { img.alt = "फोटो लोड नहीं हो सकी"; img.style.display = "none"; };
-        const caption = document.createElement("p"); caption.className = "muted small"; caption.textContent = `समाप्ति: ${formatDate(Number(item.expiresAt))}`;
-        box.append(img, caption); list.append(box);
-      });
-    }, error => $("announcementList").textContent = `लोड एरर: ${error.message}`);
-  }
+    });
 
-  $("fastLogin").addEventListener("click", async () => {
-    const name = $("fastName").value.trim() || "FF HUNTER";
-    if (name.length > 24) return showMessage("loginMsg", "गेमिंग नाम 24 अक्षरों से छोटा रखें।", true);
-    $("fastLogin").disabled = true;
-    try {
-      const result = await signInAnonymously(auth);
-      await updateProfile(result.user, {displayName:name});
-      renderUser(result.user);
-    } catch (error) { authError(error); }
-    finally { $("fastLogin").disabled = false; }
-  });
+    // 1. Sensitivity Logic
+    const sliders = [
+      ["rng-gen", "val-gen"],
+      ["rng-red", "val-red"],
+      ["rng-2x", "val-2x"],
+      ["rng-4x", "val-4x"],
+      ["rng-fire", "val-fire"]
+    ];
+    sliders.forEach(([rngId, valId]) => {
+      $(rngId).addEventListener("input", () => {
+        $(valId).textContent = $(rngId).value;
+      });
+    });
 
-  $("googleLogin").addEventListener("click", async () => {
-    $("googleLogin").disabled = true;
-    try {
-      await signInWithPopup(auth, provider);
-    } catch (error) {
-      const fallbackCodes = ["auth/popup-blocked","auth/popup-closed-by-user","auth/cancelled-popup-request","auth/operation-not-supported-in-this-environment"];
-      if (fallbackCodes.includes(error.code)) {
-        try { await signInWithRedirect(auth, provider); }
-        catch (redirectError) { authError(redirectError); $("googleLogin").disabled = false; }
-      } else {
-        authError(error); $("googleLogin").disabled = false;
+    function loadSens() {
+      const saved = JSON.parse(localStorage.getItem("hunter_sens_cfg") || "null");
+      if (!saved) return;
+      $("rng-gen").value = saved.gen ?? 185;
+      $("rng-red").value = saved.red ?? 170;
+      $("rng-2x").value = saved.s2x ?? 160;
+      $("rng-4x").value = saved.s4x ?? 148;
+      $("rng-fire").value = saved.fire ?? 45;
+      $("device-select").value = saved.device || "Mobile (Default DPI)";
+      $("hud-notes").value = saved.notes || "";
+      sliders.forEach(([r, v]) => ($(v).textContent = $(r).value));
+    }
+    loadSens();
+
+    $("save-sens-btn").addEventListener("click", () => {
+      const cfg = {
+        gen: $("rng-gen").value,
+        red: $("rng-red").value,
+        s2x: $("rng-2x").value,
+        s4x: $("rng-4x").value,
+        fire: $("rng-fire").value,
+        device: $("device-select").value,
+        notes: $("hud-notes").value
+      };
+      localStorage.setItem("hunter_sens_cfg", JSON.stringify(cfg));
+      $("save-status").textContent = "सेटिंग्स ब्राउज़र में सुरक्षित सेव हो गई हैं।";
+    });
+
+    $("copy-sens-btn").addEventListener("click", async () => {
+      const summary = `HUNTER SETUP (${$("device-select").value}) | Gen: ${$("rng-gen").value}, RedDot: ${$("rng-red").value}, 2x: ${$("rng-2x").value}, 4x: ${$("rng-4x").value}, FireBtn: ${$("rng-fire").value}%`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        $("save-status").textContent = "सेटअप क्लिपबोर्ड पर कॉपी हो गया!";
+      } catch {
+        $("save-status").textContent = summary;
       }
+    });
+
+    // 2. Reflex Tester Logic
+    let state = "idle"; // idle | waiting | go
+    let timerId = null;
+    let startTime = 0;
+    let bestScore = Number(localStorage.getItem("hunter_best_ms") || 0);
+    if (bestScore > 0) $("best-ms").textContent = bestScore + " ms";
+
+    const pad = $("reaction-pad");
+    pad.addEventListener("click", () => {
+      if (state === "idle") {
+        state = "waiting";
+        pad.className = "reaction-pad ready";
+        $("pad-title").textContent = "इंतज़ार करें...";
+        $("pad-sub").textContent = "सफ़ेद रंग होते ही तुरंत टैप करें";
+        const delay = 1400 + Math.random() * 2400;
+        timerId = setTimeout(() => {
+          state = "go";
+          startTime = performance.now();
+          pad.className = "reaction-pad go";
+          $("pad-title").textContent = "अब टैप करें!";
+          $("pad-sub").textContent = "फायर!";
+        }, delay);
+      } else if (state === "waiting") {
+        clearTimeout(timerId);
+        state = "idle";
+        pad.className = "reaction-pad";
+        $("pad-title").textContent = "बहुत जल्दी टैप कर दिया!";
+        $("pad-sub").textContent = "दोबारा कोशिश करने के लिए टैप करें";
+      } else if (state === "go") {
+        const diff = Math.round(performance.now() - startTime);
+        state = "idle";
+        pad.className = "reaction-pad";
+        $("pad-title").textContent = diff + " ms";
+        $("pad-sub").textContent = "फिर से टेस्ट करने के लिए टैप करें";
+        $("last-ms").textContent = diff + " ms";
+
+        if (!bestScore || diff < bestScore) {
+          bestScore = diff;
+          localStorage.setItem("hunter_best_ms", String(bestScore));
+          $("best-ms").textContent = bestScore + " ms";
+        }
+        $("reflex-rank").textContent =
+          diff < 210 ? "Grandmaster" : diff < 280 ? "Heroic" : diff < 360 ? "Diamond" : "Practice";
+      }
+    });
+
+    // 3. Squad Tactics Logic
+    let tactics = JSON.parse(localStorage.getItem("hunter_tactics") || "[]");
+    if (!tactics.length) {
+      tactics = [
+        { map: "Bermuda BR", plan: "Safe Drop + High Ground Zone Hold + SMG Close Fight" },
+        { map: "CS Ranked", plan: "First Round Economy Save + Flank Support" }
+      ];
     }
-  });
 
-  getRedirectResult(auth).then(result => {
-    if (result?.user) showMessage("loginMsg", "Google लॉगिन सफल रहा।");
-  }).catch(authError);
-
-  onAuthStateChanged(auth, async user => {
-    currentUser = user;
-    if (!user) {
-      ownerMode = false; sessionStorage.removeItem(OWNER_SESSION_KEY);
-      balanceListenerStartedFor = null;
-      setVisible("loginScreen", true); setVisible("appScreen", false); setVisible("userBar", false);
-      return;
-    }
-    renderUser(user);
-    try {
-      await ensureStartingBalance(user.uid);
-      watchBalance(user.uid);
-    } catch (error) {
-      showMessage("transferMsg", `वॉलेट शुरू नहीं हो सका: ${error.message}`, true);
-    }
-    watchNotice(); watchTournaments(); watchChat(); watchAnnouncements();
-  });
-
-  $("logoutBtn").addEventListener("click", async () => {
-    ownerMode = false; sessionStorage.removeItem(OWNER_SESSION_KEY); updateOwnerUI();
-    try { await signOut(auth); }
-    catch (error) { showMessage("loginMsg", `लॉगआउट एरर: ${error.message}`, true); }
-  });
-
-  document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab === button));
-    document.querySelectorAll(".panel").forEach(panel => panel.classList.add("hidden"));
-    $(`panel-${button.dataset.tab}`).classList.remove("hidden");
-  }));
-
-  $("saveNotice").addEventListener("click", async () => {
-    if (!currentUser || !ownerMode) return;
-    const text = $("noticeInput").value.trim();
-    if (!text) return showMessage("ownerMsg", "नोटिस खाली नहीं हो सकता।", true);
-    try { await set(ref(db, "guild/notice"), text); $("noticeInput").value = ""; showMessage("ownerMsg", "गिल्ड नोटिस अपडेट हो गया।"); }
-    catch (error) { showMessage("ownerMsg", `अपडेट एरर: ${error.message}`, true); }
-  });
-
-  $("addTournament").addEventListener("click", async () => {
-    if (!currentUser || !ownerMode) return;
-    const name = $("tourName").value.trim(), details = $("tourDetails").value.trim();
-    if (!name || !details) return showMessage("ownerMsg", "नाम और प्राइज़/एंट्री डिटेल दोनों भरें।", true);
-    try {
-      await push(ref(db, "tournaments"), {name, details, createdAt:Date.now(), createdBy:currentUser.uid});
-      $("tourName").value = ""; $("tourDetails").value = ""; showMessage("ownerMsg", "टूर्नामेंट जोड़ दिया गया।");
-    } catch (error) { showMessage("ownerMsg", `टूर्नामेंट एरर: ${error.message}`, true); }
-  });
-
-  $("sendChat").addEventListener("click", async () => {
-    if (!currentUser) return;
-    const text = $("chatInput").value.trim();
-    if (!text) return showMessage("chatMsg", "पहले मैसेज लिखें।", true);
-    try {
-      await push(ref(db, "chat"), {uid:currentUser.uid, name:currentUser.displayName || "खिलाड़ी", text, timestamp:Date.now()});
-      $("chatInput").value = ""; showMessage("chatMsg", "मैसेज भेज दिया गया।");
-    } catch (error) { showMessage("chatMsg", `मैसेज नहीं भेजा गया: ${error.message}`, true); }
-  });
-
-  $("transferBtn").addEventListener("click", async () => {
-    if (!currentUser) return;
-    const toUid = $("recipientUid").value.trim(), amount = Number($("transferAmount").value);
-    if (!toUid || !Number.isSafeInteger(amount) || amount <= 0) return showMessage("transferMsg", "सही UID और 1 या उससे अधिक पूर्णांक टोकन भरें।", true);
-    if (toUid === currentUser.uid) return showMessage("transferMsg", "आप खुद को टोकन नहीं भेज सकते।", true);
-    try {
-      // एक ही root transaction में debit + credit: दोनों अपडेट साथ सफल होंगे या साथ रुकेंगे।
-      const result = await runTransaction(ref(db), root => {
-        if (!root || !root.balances) return;
-        const balances = root.balances;
-        const senderBalance = Number(balances[currentUser.uid] ?? 0);
-        const receiverBalance = Number(balances[toUid] ?? 0);
-        if (!Number.isSafeInteger(senderBalance) || !Number.isSafeInteger(receiverBalance) ||
-            senderBalance < amount || receiverBalance + amount > Number.MAX_SAFE_INTEGER) return;
-        balances[currentUser.uid] = senderBalance - amount;
-        balances[toUid] = receiverBalance + amount;
-        return root;
+    function renderTactics() {
+      const box = $("tactic-list");
+      box.innerHTML = "";
+      tactics.forEach((t, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `<div><span class="tag">${t.map}</span> <span style="margin-left:6px;">${t.plan}</span></div>`;
+        const del = document.createElement("button");
+        del.className = "btn btn-outline";
+        del.style.padding = "5px 10px";
+        del.textContent = "हटाएं";
+        del.onclick = () => {
+          tactics.splice(idx, 1);
+          localStorage.setItem("hunter_tactics", JSON.stringify(tactics));
+          renderTactics();
+        };
+        row.appendChild(del);
+        box.appendChild(row);
       });
-      if (!result.committed) return showMessage("transferMsg", "ट्रांसफर नहीं हुआ: बैलेंस कम हो सकता है या UID/डेटा अमान्य है।", true);
-      $("transferAmount").value = ""; showMessage("transferMsg", `${amount} टोकन सफलतापूर्वक भेजे गए।`);
-    } catch (error) { showMessage("transferMsg", `ट्रांसफर एरर: ${error.message}`, true); }
-  });
+    }
+    renderTactics();
 
-  $("grantBtn").addEventListener("click", async () => {
-    if (!currentUser || !ownerMode) return;
-    const uid = $("grantUid").value.trim(), amount = Number($("grantAmount").value);
-    if (!uid || !Number.isSafeInteger(amount) || amount <= 0) return showMessage("grantMsg", "सही UID और पॉज़िटिव पूर्णांक टोकन भरें।", true);
-    try {
-      const result = await runTransaction(ref(db, `balances/${uid}`), current => {
-        const old = Number(current ?? 0);
-        if (!Number.isSafeInteger(old) || old + amount > Number.MAX_SAFE_INTEGER) return;
-        return old + amount;
+    $("add-tactic-btn").addEventListener("click", () => {
+      const map = $("tactic-map").value.trim() || "Custom Match";
+      const plan = $("tactic-plan").value.trim();
+      if (!plan) return;
+      tactics.unshift({ map, plan });
+      localStorage.setItem("hunter_tactics", JSON.stringify(tactics));
+      $("tactic-map").value = "";
+      $("tactic-plan").value = "";
+      renderTactics();
+    });
+
+    // 4. Checklist Logic
+    let tasks = JSON.parse(localStorage.getItem("hunter_tasks") || "null") || [
+      { text: "स्क्रीन रिकॉर्डर ऑडियो और 60 FPS चेक करना", done: false },
+      { text: "गेमप्ले क्लिप्स एडिट करके वॉइसओवर जोड़ना", done: false },
+      { text: "साफ़ थंबनेल और टाइटल तैयार करना", done: false }
+    ];
+
+    function renderTasks() {
+      const list = $("task-list");
+      list.innerHTML = "";
+      tasks.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = "list-item" + (item.done ? " done" : "");
+        const left = document.createElement("span");
+        left.style.cursor = "pointer";
+        left.textContent = (item.done ? "✓ " : "○ ") + item.text;
+        left.onclick = () => {
+          tasks[i].done = !tasks[i].done;
+          localStorage.setItem("hunter_tasks", JSON.stringify(tasks));
+          renderTasks();
+        };
+
+        const rm = document.createElement("button");
+        rm.className = "btn btn-outline";
+        rm.style.padding = "4px 9px";
+        rm.textContent = "×";
+        rm.onclick = () => {
+          tasks.splice(i, 1);
+          localStorage.setItem("hunter_tasks", JSON.stringify(tasks));
+          renderTasks();
+        };
+
+        div.appendChild(left);
+        div.appendChild(rm);
+        list.appendChild(div);
       });
-      if (!result.committed) return showMessage("grantMsg", "टोकन जारी नहीं हुए।", true);
-      $("grantUid").value = ""; $("grantAmount").value = ""; showMessage("grantMsg", `${amount} टोकन जारी कर दिए गए।`);
-    } catch (error) { showMessage("grantMsg", `Grant एरर: ${error.message}`, true); }
-  });
+    }
+    renderTasks();
 
-  $("postAnnouncement").addEventListener("click", async () => {
-    if (!currentUser || !ownerMode) return;
-    const photoUrl = $("photoUrl").value.trim(), days = Number($("photoExpiry").value);
-    try {
-      const parsed = new URL(photoUrl);
-      if (parsed.protocol !== "https:") throw new Error("फोटो URL https:// से शुरू होना चाहिए।");
-      if (![1,2].includes(days)) throw new Error("एक्सपायरी चुनें।");
-      await push(ref(db, "announcements"), {photoUrl:parsed.href, createdAt:Date.now(), expiresAt:Date.now()+days*24*60*60*1000, createdBy:currentUser.uid});
-      $("photoUrl").value = ""; showMessage("announcementMsg", "फोटो अनाउंसमेंट पोस्ट हो गई।");
-    } catch (error) { showMessage("announcementMsg", `पोस्ट एरर: ${error.message}`, true); }
-  });
-
-  $("unlockOwner").addEventListener("click", () => {
-    if ($("ownerPin").value === OWNER_PIN) {
-      ownerMode = true; sessionStorage.setItem(OWNER_SESSION_KEY, "1"); $("ownerPin").value = "";
-      updateOwnerUI(); showMessage("ownerMsg", "Owner Mode इस सेशन के लिए अनलॉक हो गया।");
-    } else showMessage("ownerMsg", "गलत PIN।", true);
-  });
-  $("lockOwner").addEventListener("click", () => {
-    ownerMode = false; sessionStorage.removeItem(OWNER_SESSION_KEY); updateOwnerUI();
-    showMessage("ownerMsg", "Owner Mode लॉक कर दिया गया।");
-  });
-
-  updateOwnerUI();
-</script>
+    $("add-task-btn").addEventListener("click", () => {
+      const txt = $("task-input").value.trim();
+      if (!txt) return;
+      tasks.unshift({ text: txt, done: false });
+      localStorage.setItem("hunter_tasks", JSON.stringify(tasks));
+      $("task-input").value = "";
+      renderTasks();
+    });
+  </script>
 </body>
 </html>
